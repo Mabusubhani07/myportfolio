@@ -73,16 +73,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 1.25, ease: EASE, delay: 0.1 }}
         >
-          {/* Ambient crimson & violet studio halo behind the cutout */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute bottom-[8%] left-1/2 h-[74%] w-[74%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_130px_rgba(229,19,43,0.36),inset_0_0_90px_rgba(124,58,237,0.22)]"
-          />
           <img
             src="/assets/character/folded.webp"
             alt="Standing 3D model of Mabusubhani"
             draggable={false}
-            className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_28px_60px_rgba(0,0,0,0.75)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+            className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_28px_60px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
           />
         </motion.div>
       </motion.div>
