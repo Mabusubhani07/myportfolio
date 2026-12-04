@@ -76,29 +76,29 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
             <span className="shimmer-text">{profile.brandPrimary}</span>
           </motion.h1>
 
-          <motion.div variants={item} className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-            <span className="rounded border border-crimson-2/45 bg-crimson/10 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.16em] text-bone">
+          <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
+            <span className="rounded border border-crimson-2/45 bg-crimson/10 px-3 py-1 text-[11px] font-bold tracking-[0.18em] text-bone">
               MAHE BLRU · 2029 CSE
             </span>
             <span className="h-1 w-1 rounded-full bg-smoke" />
             <span>{profile.location}</span>
           </motion.div>
 
-          <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
+          <motion.p variants={item} className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
             {profile.tagline.join(' • ')}
           </motion.p>
 
-          <motion.p variants={item} className="mt-4 max-w-2xl text-[15px] leading-relaxed text-bone/80 sm:text-base lg:text-[17px]">
+          <motion.p variants={item} className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-bone/80 sm:text-base lg:text-[18px]">
             {profile.intro}
           </motion.p>
 
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3.5">
             <Magnetic>
               <button
                 type="button"
                 data-cursor="play"
                 onClick={onPlay}
-                className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
+                className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-7 py-3.5 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
               >
                 Quick Overview <span>→</span>
               </button>
@@ -107,7 +107,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
               <button
                 type="button"
                 onClick={() => onNavigate('projects')}
-                className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
+                className="glass flex min-h-12 items-center gap-3 rounded-md px-7 py-3.5 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
               >
                 <span className="text-xl leading-none">＋</span> Explore Projects
               </button>
@@ -123,14 +123,14 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           </motion.div>
 
           {/* Direct verified social links */}
-          <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-mist">
+          <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-mist">
             {profile.links.linkedin && (
               <a
                 href={profile.links.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="link"
-                className="rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
+                className="rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
               >
                 LinkedIn <span className="text-crimson-2">↗</span>
               </a>
@@ -141,7 +141,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="link"
-                className="rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
+                className="rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
               >
                 GitHub <span className="text-crimson-2">↗</span>
               </a>
@@ -152,12 +152,46 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="link"
-                className="rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
+                className="rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
               >
                 Medium <span className="text-crimson-2">↗</span>
               </a>
             )}
           </motion.div>
+
+          {/* Balanced lower-hero highlights strip filling the vertical space cleanly */}
+          <motion.dl
+            variants={item}
+            className="mt-10 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3"
+          >
+            <button
+              type="button"
+              onClick={() => onNavigate('projects')}
+              className="group bg-ink-2/90 px-5 py-4 text-left transition hover:bg-white/[0.06]"
+            >
+              <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Selected Builds</dt>
+              <dd className="mt-1.5 font-display text-2xl leading-none tracking-wide text-bone">03 Projects</dd>
+              <dd className="mt-1 text-[11px] text-mist">StudyVerse · Axiom Map · B-Prism</dd>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('beyond-academics')}
+              className="group bg-ink-2/90 px-5 py-4 text-left transition hover:bg-white/[0.06]"
+            >
+              <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Social Initiative</dt>
+              <dd className="mt-1.5 font-display text-2xl leading-none tracking-wide text-bone">MCA · NSWS</dd>
+              <dd className="mt-1 text-[11px] text-mist">Under formal approval</dd>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('beyond-academics')}
+              className="group bg-ink-2/90 px-5 py-4 text-left transition hover:bg-white/[0.06]"
+            >
+              <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Leadership &amp; Writing</dt>
+              <dd className="mt-1.5 font-display text-2xl leading-none tracking-wide text-bone">Gemini · VSO</dd>
+              <dd className="mt-1 text-[11px] text-mist">Ambassador · Kindle &amp; Medium</dd>
+            </button>
+          </motion.dl>
         </motion.div>
 
         {/* Right: Transparent standing hands-folded 3D model — balanced full-bleed height, shoes fully visible */}
