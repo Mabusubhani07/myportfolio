@@ -71,28 +71,27 @@ export default function Navbar({
           solid || mobileNav ? 'bg-ink/85 backdrop-blur-xl' : 'bg-gradient-to-b from-black/85 to-transparent'
         }`}
       >
-        <div className="flex min-w-0 items-center gap-5 xl:gap-7">
-          <a
-            href="/about"
-            onClick={(e) => handleLink(e, 'about')}
-            className="shrink-0 text-[20px] sm:text-[22px]"
-            aria-label="Mabusubhani — The Experience (About)"
-          >
-            <ExperienceMark />
-          </a>
-          <nav className="hidden items-center gap-2 lg:flex xl:gap-2.5" aria-label="Primary pages">
-            {pages.map((p) => (
-              <NavLink
-                key={p.id}
-                href={p.path}
-                label={p.title}
-                shortLabel={p.shortNav}
-                active={currentPage === p.id}
-                onClick={(e) => handleLink(e, p.id)}
-              />
-            ))}
-          </nav>
-        </div>
+        <a
+          href="/about"
+          onClick={(e) => handleLink(e, 'about')}
+          className="shrink-0 text-[20px] sm:text-[22px]"
+          aria-label="Mabusubhani — The Experience (About)"
+        >
+          <ExperienceMark />
+        </a>
+
+        <nav className="hidden flex-1 items-center justify-evenly gap-2 px-4 lg:flex xl:px-8" aria-label="Primary pages">
+          {pages.map((p) => (
+            <NavLink
+              key={p.id}
+              href={p.path}
+              label={p.title}
+              shortLabel={p.shortNav}
+              active={currentPage === p.id}
+              onClick={(e) => handleLink(e, p.id)}
+            />
+          ))}
+        </nav>
 
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <button
