@@ -5,6 +5,7 @@ import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { ExperienceMark } from './Poster';
+import CharacterTurntable from './CharacterTurntable';
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } } };
 const item = {
@@ -14,9 +15,9 @@ const item = {
 
 /**
  * Hero section — lives exclusively on the About page.
- * Showcases Mabusubhani's authentic personal portrait dissolved seamlessly into the
- * dark black/crimson/purple cinema atmosphere with counter-rotating orbital halo rings,
- * 3D pointer parallax, viewfinder crop marks, particles, light streaks, and magnetic buttons.
+ * Features an individually standing, 360°-rotatable 3D model of Mabusubhani on the right
+ * with zero box frame or photo label, preserving the original dark crimson/purple atmosphere,
+ * particles, light streaks, parallax, and magnetic buttons.
  */
 export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNavigate: (id: PageId) => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -24,22 +25,14 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
   const { scrollTo } = useSmoothScroll();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const figureY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
-  const fade = useTransform(scrollYProgress, [0, 0.78], [1, 0]);
-  const blackout = useTransform(scrollYProgress, [0.4, 1], [0, 1]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const blackout = useTransform(scrollYProgress, [0.45, 1], [0, 1]);
 
-  // pointer parallax (desktop)
+  // subtle background light parallax on desktop
   const mx = useMotionValue(0);
-  const my = useMotionValue(0);
   const px = useSpring(mx, { stiffness: 60, damping: 18 });
-  const py = useSpring(my, { stiffness: 60, damping: 18 });
-  const imgRotY = useTransform(px, [-1, 1], [-10, 10]);
-  const imgRotX = useTransform(py, [-1, 1], [8, -8]);
-  const imgShiftX = useTransform(px, [-1, 1], [-14, 14]);
-  const frameShiftX = useTransform(px, [-1, 1], [12, -12]);
-  const frameShiftY = useTransform(py, [-1, 1], [10, -10]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   return (
@@ -50,7 +43,6 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
       onPointerMove={(e) => {
         if (!fine) return;
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
-        my.set((e.clientY / window.innerHeight) * 2 - 1);
       }}
     >
       {/* Original black, crimson & purple atmosphere */}
@@ -65,96 +57,21 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         <span className="light-streak left-[55%] top-[44%] w-[30vw]" style={{ animationDelay: '5.2s' }} />
       </div>
 
-      {/* Creative Studio Portrait Composition — rendered ONLY here on the About page */}
+      {/* Individually standing 360°-rotatable 3D model — rendered ONLY on the About page */}
       <motion.div
-        className="relative z-[2] mx-auto flex w-full max-w-[380px] items-center justify-center px-4 pt-24 sm:max-w-[440px] sm:pt-28 lg:absolute lg:inset-y-0 lg:right-[4vw] lg:mx-0 lg:w-[42vw] lg:max-w-[540px] lg:px-0 lg:pt-14 xl:right-[6vw]"
-        style={{ y: imgY, scale: imgScale, opacity: fade }}
+        className="relative z-[4] mx-auto flex w-full items-center justify-center px-4 pt-20 sm:pt-24 lg:absolute lg:inset-y-0 lg:right-[3vw] lg:mx-0 lg:w-[44vw] lg:max-w-[560px] lg:px-0 lg:pt-12 xl:right-[5vw]"
+        style={{ y: figureY, opacity: fade }}
       >
-        <motion.div
-          className="relative flex w-full items-center justify-center"
-          style={{ rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 }}
-          initial={{ opacity: 0, scale: 0.92, filter: 'blur(14px)' }}
-          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.4, ease: EASE, delay: 0.1 }}
-        >
-          {/* Ambient crimson & violet studio halo behind silhouette */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute h-[86%] w-[86%] rounded-full bg-[radial-gradient(circle_at_50%_44%,rgba(229,19,43,0.42),rgba(124,58,237,0.24)_48%,transparent_74%)] blur-2xl"
-          />
-
-          {/* Outer slow-rotating crimson dashed orbital ring */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute h-[96%] w-[96%] rounded-full border border-dashed border-crimson-2/25"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 54, repeat: Infinity, ease: 'linear' }}
-          >
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-crimson-2 shadow-[0_0_14px_#ff3d5a]" />
-            <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#b98bff] shadow-[0_0_12px_#b98bff]" />
-          </motion.div>
-
-          {/* Inner counter-rotating subtle violet arc ring */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute h-[82%] w-[82%] rounded-full border border-white/[0.08] shadow-[inset_0_0_80px_rgba(90,20,120,0.22)]"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-          >
-            <span className="absolute right-4 top-[22%] h-1.5 w-1.5 rounded-full bg-bone/70 shadow-[0_0_10px_#f4f1ec]" />
-          </motion.div>
-
-          {/* Subtle monumental M monogram behind portrait */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-6 select-none font-display text-[17rem] leading-none text-white/[0.03] sm:text-[21rem]"
-          >
-            M
-          </span>
-
-          {/* Parallax cinema viewfinder corner crop marks */}
-          <motion.div aria-hidden style={{ x: frameShiftX, y: frameShiftY }} className="pointer-events-none absolute inset-4 z-20">
-            <span className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-crimson-2/55" />
-            <span className="absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-crimson-2/55" />
-            <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#b98bff]/50" />
-            <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[#b98bff]/50" />
-          </motion.div>
-
-          {/* Interactive 3D Studio Model Portrait — seamless obsidian blend, zero box edges */}
-          <motion.div
-            className="relative aspect-[3/4] w-[94%] overflow-hidden"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            <img
-              src={profile.portrait.src}
-              srcSet={profile.portrait.srcSet}
-              sizes="(max-width: 1024px) 380px, 520px"
-              alt={profile.portrait.alt}
-              className="h-full w-full object-cover object-top mix-blend-lighten [mask-image:radial-gradient(72%_78%_at_50%_44%,black_58%,rgba(0,0,0,0.75)_76%,transparent_98%)]"
-            />
-            {/* Smooth obsidian fade into the base */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-ink via-ink/60 to-transparent" />
-          </motion.div>
-
-          {/* Minimalist studio signature anchored cleanly at the base */}
-          <div className="pointer-events-none absolute bottom-3 z-20 flex flex-col items-center text-center">
-            <span className="text-[9px] font-bold uppercase tracking-[0.42em] text-crimson-2/90">PORTFOLIO · &apos;29</span>
-            <span className="mt-0.5 font-display text-2xl tracking-[0.14em] text-bone/95 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-              {profile.brandPrimary}
-            </span>
-          </div>
-        </motion.div>
+        <CharacterTurntable />
       </motion.div>
 
       {/* Readability gradients */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.72)_34%,transparent_58%)] lg:block" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-36 bg-gradient-to-t from-ink to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Copy */}
       <motion.div
-        className="gutter relative z-[4] flex flex-col justify-end pb-20 pt-10 sm:pb-24 lg:min-h-[100svh] lg:max-w-[54vw] lg:justify-center lg:pb-0 lg:pt-24"
+        className="gutter relative z-[4] flex flex-col justify-end pb-16 pt-8 sm:pb-20 lg:min-h-[100svh] lg:max-w-[54vw] lg:justify-center lg:pb-0 lg:pt-24"
         style={{ y: textY, opacity: fade }}
         variants={container}
         initial="hidden"
