@@ -14,9 +14,9 @@ const item = {
 
 /**
  * Hero section — lives exclusively on the About page.
- * Displays Mabusubhani's personal portrait (the ONLY place on the site where it appears),
- * preserving the original black/crimson/purple atmospheric lighting, particles, light streaks,
- * 3D pointer parallax, scroll parallax, floating glass chips, and magnetic buttons.
+ * Showcases Mabusubhani's authentic personal portrait dissolved seamlessly into the
+ * dark black/crimson/purple cinema atmosphere with counter-rotating orbital halo rings,
+ * 3D pointer parallax, viewfinder crop marks, particles, light streaks, and magnetic buttons.
  */
 export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNavigate: (id: PageId) => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -35,11 +35,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
   const my = useMotionValue(0);
   const px = useSpring(mx, { stiffness: 60, damping: 18 });
   const py = useSpring(my, { stiffness: 60, damping: 18 });
-  const imgRotY = useTransform(px, [-1, 1], [-5, 5]);
-  const imgRotX = useTransform(py, [-1, 1], [4, -4]);
-  const imgShiftX = useTransform(px, [-1, 1], [-10, 10]);
-  const chipX = useTransform(px, [-1, 1], [18, -18]);
-  const chipY = useTransform(py, [-1, 1], [12, -12]);
+  const imgRotY = useTransform(px, [-1, 1], [-6, 6]);
+  const imgRotX = useTransform(py, [-1, 1], [5, -5]);
+  const imgShiftX = useTransform(px, [-1, 1], [-12, 12]);
+  const frameShiftX = useTransform(px, [-1, 1], [10, -10]);
+  const frameShiftY = useTransform(py, [-1, 1], [8, -8]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   return (
@@ -65,64 +65,92 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         <span className="light-streak left-[55%] top-[44%] w-[30vw]" style={{ animationDelay: '5.2s' }} />
       </div>
 
-      {/* Personal Portrait — rendered ONLY here on the About page */}
+      {/* Creative Studio Portrait Composition — rendered ONLY here on the About page */}
       <motion.div
-        className="relative z-[2] mx-auto flex w-full max-w-[360px] items-center justify-center px-4 pt-24 sm:max-w-[410px] sm:pt-28 lg:absolute lg:inset-y-0 lg:right-[5vw] lg:mx-0 lg:w-[38vw] lg:max-w-[490px] lg:px-0 lg:pt-16 xl:right-[7vw]"
+        className="relative z-[2] mx-auto flex w-full max-w-[380px] items-center justify-center px-4 pt-24 sm:max-w-[440px] sm:pt-28 lg:absolute lg:inset-y-0 lg:right-[4vw] lg:mx-0 lg:w-[42vw] lg:max-w-[540px] lg:px-0 lg:pt-14 xl:right-[6vw]"
         style={{ y: imgY, scale: imgScale, opacity: fade }}
       >
         <motion.div
-          className="relative w-full"
+          className="relative flex w-full items-center justify-center"
           style={{ rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 }}
-          initial={{ clipPath: 'inset(100% -25% -15% -25%)', opacity: 0 }}
-          animate={{ clipPath: 'inset(-25% -25% -15% -25%)', opacity: 1 }}
-          transition={{ duration: 1.5, ease: EASE, delay: 0.1 }}
+          initial={{ opacity: 0, scale: 0.92, filter: 'blur(14px)' }}
+          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.1 }}
         >
-          {/* Ambient crimson & purple rim light halo */}
+          {/* Ambient crimson & violet studio halo behind silhouette */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -inset-4 rounded-[2rem] border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.34),inset_0_0_80px_rgba(90,20,120,0.26)]"
+            className="pointer-events-none absolute h-[86%] w-[86%] rounded-full bg-[radial-gradient(circle_at_50%_44%,rgba(229,19,43,0.42),rgba(124,58,237,0.24)_48%,transparent_74%)] blur-2xl"
           />
 
-          {/* Framed editorial portrait with dark vignette blending */}
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-white/15 shadow-[0_32px_80px_rgba(0,0,0,0.85)]">
+          {/* Outer slow-rotating crimson dashed orbital ring */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute h-[96%] w-[96%] rounded-full border border-dashed border-crimson-2/25"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 54, repeat: Infinity, ease: 'linear' }}
+          >
+            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-crimson-2 shadow-[0_0_14px_#ff3d5a]" />
+            <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#b98bff] shadow-[0_0_12px_#b98bff]" />
+          </motion.div>
+
+          {/* Inner counter-rotating subtle violet arc ring */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute h-[82%] w-[82%] rounded-full border border-white/[0.08] shadow-[inset_0_0_80px_rgba(90,20,120,0.22)]"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+          >
+            <span className="absolute right-4 top-[22%] h-1.5 w-1.5 rounded-full bg-bone/70 shadow-[0_0_10px_#f4f1ec]" />
+          </motion.div>
+
+          {/* Subtle monumental M monogram behind portrait */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-6 select-none font-display text-[17rem] leading-none text-white/[0.03] sm:text-[21rem]"
+          >
+            M
+          </span>
+
+          {/* Parallax cinema viewfinder corner crop marks */}
+          <motion.div aria-hidden style={{ x: frameShiftX, y: frameShiftY }} className="pointer-events-none absolute inset-4 z-20">
+            <span className="absolute left-0 top-0 h-5 w-5 border-l-2 border-t-2 border-crimson-2/55" />
+            <span className="absolute right-0 top-0 h-5 w-5 border-r-2 border-t-2 border-crimson-2/55" />
+            <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#b98bff]/50" />
+            <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[#b98bff]/50" />
+          </motion.div>
+
+          {/* Seamless edge-dissolved authentic portrait (no hard box edges, no floating tags) */}
+          <div className="relative aspect-[4/5] w-[92%] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem]">
             <img
               src={profile.portrait.src}
               srcSet={profile.portrait.srcSet}
-              sizes="(max-width: 1024px) 380px, 460px"
+              sizes="(max-width: 1024px) 380px, 500px"
               alt={profile.portrait.alt}
-              className="h-full w-full object-cover object-top brightness-[0.94] contrast-[1.05]"
+              className="h-full w-full object-cover object-top brightness-[0.9] contrast-[1.09] saturate-[0.92] [mask-image:radial-gradient(64%_70%_at_50%_40%,black_44%,rgba(0,0,0,0.72)_66%,transparent_98%)]"
             />
-            {/* Crimson-purple studio rim & dark vignette so the portrait merges into the dark atmosphere */}
+            {/* Crimson & deep purple studio rim light cast across the portrait edges */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(82%_75%_at_50%_38%,transparent_42%,rgba(7,7,10,0.82)_100%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_48%_at_86%_22%,rgba(229,19,43,0.34),transparent_68%),radial-gradient(55%_48%_at_14%_72%,rgba(124,58,237,0.32),transparent_68%)] mix-blend-screen"
             />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_18%,rgba(229,19,43,0.24),transparent_68%),radial-gradient(55%_50%_at_12%_82%,rgba(124,58,237,0.24),transparent_70%)] mix-blend-screen"
-            />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
-            <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.28em] text-crimson-2">PORTFOLIO</p>
-                <p className="font-display text-3xl leading-none tracking-wide text-bone">{profile.displayName}</p>
-              </div>
-              <span className="rounded border border-white/25 bg-black/40 px-2 py-0.5 text-[10px] font-bold tracking-wider text-bone backdrop-blur">
-                &apos;29
-              </span>
-            </div>
+            {/* Smooth obsidian fade into the base */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-ink via-ink/65 to-transparent" />
           </div>
 
-          {/* Floating glass telemetry chips (desktop) */}
-          {profile.heroChips.map((f, i) => (
-            <FloatChip key={f.text} {...f} index={i} mx={chipX} my={chipY} />
-          ))}
+          {/* Minimalist studio signature anchored cleanly at the base */}
+          <div className="pointer-events-none absolute bottom-3 z-20 flex flex-col items-center text-center">
+            <span className="text-[9px] font-bold uppercase tracking-[0.42em] text-crimson-2/90">PORTFOLIO · &apos;29</span>
+            <span className="mt-0.5 font-display text-2xl tracking-[0.14em] text-bone/95 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
+              {profile.brandPrimary}
+            </span>
+          </div>
         </motion.div>
       </motion.div>
 
       {/* Readability gradients */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.72)_34%,transparent_58%)] lg:block" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-40 bg-gradient-to-t from-ink to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-36 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Copy */}
       <motion.div
@@ -214,42 +242,5 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
 
       <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: blackout }} />
     </section>
-  );
-}
-
-type MV = ReturnType<typeof useTransform<number, number>>;
-
-function FloatChip({
-  text,
-  sub,
-  pos,
-  depth,
-  index,
-  mx,
-  my,
-}: {
-  text: string;
-  sub: string;
-  pos: string;
-  depth: number;
-  index: number;
-  mx: MV;
-  my: MV;
-}) {
-  const x = useTransform(mx, (n: number) => n * depth);
-  const y = useTransform(my, (n: number) => n * depth);
-  return (
-    <motion.div
-      className={`absolute z-10 hidden rounded-xl border border-white/15 bg-ink/85 px-4 py-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-xl lg:block ${pos}`}
-      style={{ x, y }}
-      initial={{ opacity: 0, filter: 'blur(6px)' }}
-      animate={{ opacity: 1, filter: 'blur(0px)' }}
-      transition={{ duration: 0.9, delay: 1.0 + index * 0.16, ease: EASE }}
-    >
-      <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}>
-        <p className="whitespace-nowrap text-sm font-semibold text-bone">{text}</p>
-        <p className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.2em] text-crimson-2/90">{sub}</p>
-      </motion.div>
-    </motion.div>
   );
 }
