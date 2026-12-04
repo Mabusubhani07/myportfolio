@@ -58,11 +58,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
       {/* Subtle bottom fade behind content so shoes stay 100% visible */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-ink to-transparent" />
 
-      {/* Unified balanced layout — keeps copy & standing 3D model tightly paired on all screen widths */}
-      <div className="gutter relative z-[4] mx-auto grid min-h-[100svh] max-w-[1340px] items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-4 lg:pb-8 lg:pt-20">
+      {/* Full-bleed edge-aligned Hero layout — matches Navbar gutter with zero outer border gap */}
+      <div className="gutter relative z-[4] grid min-h-[100svh] w-full items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:gap-8 lg:pb-8 lg:pt-20">
         {/* Left: Copy */}
         <motion.div
-          className="order-2 flex flex-col justify-center lg:order-1 lg:pr-4"
+          className="order-2 flex flex-col justify-center lg:order-1"
           style={{ y: textY, opacity: fade }}
           variants={container}
           initial="hidden"
@@ -71,7 +71,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           <motion.h1
             variants={item}
             className="font-display leading-[0.84] tracking-[0.02em] text-bone"
-            style={{ fontSize: 'clamp(3.4rem, 9.6vw, 9.2rem)' }}
+            style={{ fontSize: 'clamp(3.8rem, 11vw, 10.6rem)' }}
           >
             <span className="shimmer-text">{profile.brandPrimary}</span>
           </motion.h1>
@@ -88,7 +88,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
             {profile.tagline.join(' • ')}
           </motion.p>
 
-          <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
+          <motion.p variants={item} className="mt-4 max-w-2xl text-[15px] leading-relaxed text-bone/80 sm:text-base lg:text-[17px]">
             {profile.intro}
           </motion.p>
 
@@ -123,28 +123,46 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           </motion.div>
 
           {/* Direct verified social links */}
-          <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist">
+          <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-mist">
             {profile.links.linkedin && (
-              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="link"
+                className="rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
+              >
                 LinkedIn <span className="text-crimson-2">↗</span>
               </a>
             )}
             {profile.links.github && (
-              <a href={profile.links.github} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="link"
+                className="rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
+              >
                 GitHub <span className="text-crimson-2">↗</span>
               </a>
             )}
             {profile.links.medium && (
-              <a href={profile.links.medium} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+              <a
+                href={profile.links.medium}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="link"
+                className="rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2 transition hover:border-crimson-2/60 hover:bg-white/[0.08] hover:text-bone"
+              >
                 Medium <span className="text-crimson-2">↗</span>
               </a>
             )}
           </motion.div>
         </motion.div>
 
-        {/* Right: Transparent standing hands-folded 3D model — balanced height, shoes fully visible */}
+        {/* Right: Transparent standing hands-folded 3D model — balanced full-bleed height, shoes fully visible */}
         <motion.div
-          className="order-1 flex h-[50svh] max-h-[540px] min-h-[340px] w-full items-center justify-center lg:order-2 lg:h-[74svh] lg:max-h-[660px]"
+          className="order-1 flex h-[52svh] max-h-[560px] min-h-[360px] w-full items-center justify-center lg:order-2 lg:h-[78svh] lg:max-h-[710px]"
           style={{ y: imgY, scale: imgScale, opacity: fade }}
         >
           <motion.div

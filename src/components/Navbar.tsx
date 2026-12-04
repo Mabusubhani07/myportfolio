@@ -71,7 +71,7 @@ export default function Navbar({
           solid || mobileNav ? 'bg-ink/85 backdrop-blur-xl' : 'bg-gradient-to-b from-black/85 to-transparent'
         }`}
       >
-        <div className="flex min-w-0 items-center gap-6 xl:gap-9">
+        <div className="flex min-w-0 items-center gap-5 xl:gap-7">
           <a
             href="/about"
             onClick={(e) => handleLink(e, 'about')}
@@ -80,7 +80,7 @@ export default function Navbar({
           >
             <ExperienceMark />
           </a>
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Primary pages">
+          <nav className="hidden items-center gap-2 lg:flex xl:gap-2.5" aria-label="Primary pages">
             {pages.map((p) => (
               <NavLink
                 key={p.id}
@@ -232,11 +232,21 @@ function NavLink({
       href={href}
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      className={`relative whitespace-nowrap text-[13px] font-medium transition ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}
+      className={`relative whitespace-nowrap rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition duration-300 ${
+        active
+          ? 'border-crimson-2/70 text-bone shadow-[0_0_22px_rgba(229,19,43,0.28)]'
+          : 'border-white/12 bg-white/[0.03] text-mist hover:border-white/30 hover:bg-white/[0.08] hover:text-bone'
+      }`}
     >
-      <span className="hidden xl:inline">{label}</span>
-      <span className="xl:hidden">{shortLabel}</span>
-      {active && <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />}
+      {active && (
+        <motion.span
+          layoutId="nav-active-box"
+          className="absolute inset-0 -z-10 rounded-lg bg-[linear-gradient(135deg,rgba(229,19,43,0.22),rgba(124,58,237,0.16))]"
+          transition={{ duration: 0.4, ease: EASE }}
+        />
+      )}
+      <span className="relative hidden xl:inline">{label}</span>
+      <span className="relative xl:hidden">{shortLabel}</span>
     </a>
   );
 }
