@@ -15,9 +15,8 @@ const item = {
 
 /**
  * Hero section — lives exclusively on the About page.
- * Features an individually standing, 360°-rotatable 3D model of Mabusubhani on the right
- * with zero box frame or photo label, preserving the original dark crimson/purple atmosphere,
- * particles, light streaks, parallax, and magnetic buttons.
+ * Features Mabusubhani's standing 3D character greeting visitors with "Namaste" on open
+ * and smoothly folding arms afterward, with zero photo frame or label.
  */
 export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNavigate: (id: PageId) => void }) {
   const ref = useRef<HTMLElement>(null);
