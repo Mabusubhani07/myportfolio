@@ -165,15 +165,15 @@ function Experience() {
 
               {page === 'journey' && (
                 <div className="relative">
-                  {/* Full-page softly blended MAHE Bengaluru atmospheric campus backdrop */}
+                  {/* Full-page blended MAHE Bengaluru atmospheric campus backdrop */}
                   <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
                     <img
                       src="/assets/mahe-bengaluru.webp"
                       alt=""
-                      className="h-full w-full object-cover object-center opacity-[0.18] grayscale contrast-[1.15] brightness-[0.68]"
+                      className="h-full w-full object-cover object-center opacity-[0.34] saturate-[0.45] contrast-[1.1] brightness-[0.82]"
                     />
                     <div className="absolute inset-0 bg-[radial-gradient(75%_65%_at_75%_30%,rgba(229,19,43,0.22),transparent_70%),radial-gradient(65%_65%_at_18%_82%,rgba(90,20,120,0.26),transparent_72%)] mix-blend-color" />
-                    <div className="absolute inset-0 bg-[radial-gradient(85%_80%_at_50%_45%,rgba(7,7,10,0.38)_0%,rgba(7,7,10,0.88)_100%)]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(88%_82%_at_50%_48%,rgba(7,7,10,0.2)_0%,rgba(7,7,10,0.78)_100%)]" />
                   </div>
 
                   <div className="relative z-10">

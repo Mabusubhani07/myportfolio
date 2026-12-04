@@ -132,7 +132,7 @@ export const profile = {
   role: "B.Tech CSE '29 · MAHE BLRU",
   tagline: ['Builder', 'Initiative', 'Writer', 'Markets'],
   intro:
-    'Building 3D collaborative worlds, research mapping tools, and integrated document systems — while driving an independent initiative, writing Kindle editions & Medium articles, and exploring financial markets.',
+    'Building 3D digital twins, Generative AI & RAG systems, and research tools with Java, JavaScript, and SQL — alongside a social development initiative, Kindle & Medium writing, and financial markets.',
   aboutQuote:
     'Engineering meaningful software with curiosity and precision — bridging Computer Science, independent initiatives, writing, campus communities, and long-term market thinking.',
   /** Set your email address when ready (e.g., 'you@example.com'). */
@@ -310,39 +310,41 @@ export const seasons: Season[] = [
 export type Skill = { name: string; mono: string; note?: string; detail?: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
 
-/** Purely technical & academic skill categories. */
+/** Purely technical & academic skill categories with concrete, recognizable technologies. */
 export const skillCategories: SkillCategory[] = [
   {
     id: 'cs-core',
     title: 'CS Fundamentals',
     subtitle: 'Core Computer Science & Engineering subjects',
     skills: [
-      { name: 'Data Structures & Algorithms', mono: 'DSA', detail: 'Core problem solving, data organization, and algorithmic efficiency.' },
-      { name: 'DBMS', mono: 'DB', detail: 'Relational database design, SQL querying, normalization, and transactions.' },
-      { name: 'Operating Systems', mono: 'OS', detail: 'Processes, threads, scheduling, memory management, and concurrency fundamentals.' },
+      { name: 'DSA in Java', mono: 'DSA', note: 'Java', detail: 'Data Structures & Algorithms solved and implemented in Java.' },
+      { name: 'DBMS', mono: 'DB', detail: 'Relational database modeling, normalization, indexing, and transactions.' },
+      { name: 'Operating Systems', mono: 'OS', detail: 'Processes, threads, CPU scheduling, deadlocks, and memory management.' },
       { name: 'OOPs', mono: 'OO', detail: 'Encapsulation, abstraction, inheritance, polymorphism, and modular design.' },
     ],
   },
   {
-    id: 'software-dev',
-    title: 'Software & Web',
-    subtitle: 'Interactive interfaces and application development',
+    id: 'web-languages',
+    title: 'Web & Languages',
+    subtitle: 'Programming languages, frontend & databases',
     skills: [
-      { name: 'Application Design', mono: 'AD', detail: 'Structuring user-centered software for collaborative and research workflows.' },
-      { name: '3D & Spatial Concepts', mono: '3D', detail: 'Applied in building collaborative digital twin study experiences.' },
-      { name: 'Knowledge Mapping', mono: 'KM', detail: 'Structuring graphs, notes, and relationships for research-focused tools.' },
-      { name: 'Document Workflows', mono: 'DW', detail: 'Organizing integrated documents and investigative review pipelines.' },
+      { name: 'Java', mono: 'Jv', note: 'DSA', detail: 'Primary language for Data Structures, Algorithms, and OOPs.' },
+      { name: 'C', mono: 'C', detail: 'Foundational programming, pointers, memory concepts, and core logic.' },
+      { name: 'HTML', mono: 'HT', detail: 'Semantic document structure and accessible web foundations.' },
+      { name: 'CSS', mono: 'CS', detail: 'Responsive layouts, Flexbox/Grid, and modern UI styling.' },
+      { name: 'JavaScript', mono: 'JS', detail: 'Interactive frontend engineering and dynamic web applications.' },
+      { name: 'SQL', mono: 'SQ', detail: 'Relational queries, joins, schemas, and structured data management.' },
     ],
   },
   {
-    id: 'ai-tooling',
-    title: 'AI & Modern Tools',
-    subtitle: 'Applied AI ecosystems and rapid prototyping',
+    id: 'ai-3d',
+    title: 'AI & 3D Systems',
+    subtitle: 'Generative AI, RAG architectures & 3D web',
     skills: [
-      { name: 'AI Tooling & Workflows', mono: 'AI', detail: 'Integrating modern generative AI capabilities into technical projects.' },
-      { name: 'Rapid Prototyping', mono: 'RP', detail: 'Shipping working prototypes in 24-hour hackathons like HackSprint and Powernext-AI.' },
-      { name: 'Version Control', mono: 'VC', detail: 'Collaborative source control and iterative software delivery.' },
-      { name: 'Technical Documentation', mono: 'TD', detail: 'Clear architecture framing and structured engineering notes.' },
+      { name: 'Generative AI', mono: 'AI', detail: 'LLM workflows, prompt engineering, and modern AI ecosystems.' },
+      { name: 'RAG Systems', mono: 'RG', detail: 'Retrieval-Augmented Generation for grounded document & research analysis.' },
+      { name: '3D & Digital Twins', mono: '3D', detail: 'Interactive 3D virtual campus environments and spatial collaboration (StudyVerse).' },
+      { name: 'Git & GitHub', mono: 'GT', detail: 'Version control, branching, and collaborative hackathon development.' },
     ],
   },
 ];
