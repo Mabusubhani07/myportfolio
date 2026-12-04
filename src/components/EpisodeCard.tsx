@@ -7,12 +7,12 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
   const [stageNum, itemNum] = episode.code.split(' ');
   return (
     <motion.article
-      className="w-[80vw] shrink-0 snap-start sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw]"
-      initial={{ opacity: 0, y: 30, rotateY: -8 }}
+      className="h-full"
+      initial={{ opacity: 0, y: 30, rotateY: -6 }}
       animate={{ opacity: 1, y: 0, rotateY: 0 }}
       transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
     >
-      <Tilt max={7} className="group h-full rounded-xl">
+      <Tilt max={6} className="group h-full rounded-xl">
         <div className="flex h-full flex-col overflow-hidden rounded-xl bg-ink-2 ring-1 ring-white/10 transition duration-500 group-hover:ring-crimson-2/60">
           <div className="relative aspect-video overflow-hidden">
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-cine)] group-hover:scale-110">
@@ -24,9 +24,11 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
               <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">SEMESTER {Number(stageNum)}</span>
               <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">HIGHLIGHT {itemNum}</span>
             </div>
-            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">{episode.title}</h4>
+            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">
+              {episode.title}
+            </h4>
           </div>
-          <div className="flex flex-1 flex-col p-4">
+          <div className="flex flex-1 flex-col p-5">
             <div className="mb-2 flex items-center justify-between text-[11px] text-smoke">
               <span className="font-semibold text-mist">{episode.runtime}</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-[10px] text-bone transition group-hover:border-bone group-hover:bg-bone group-hover:text-ink">

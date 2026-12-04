@@ -6,7 +6,7 @@ import { PosterBackdrop } from './Poster';
 export default function About({ onNavigate }: { onNavigate: (id: PageId) => void }) {
   return (
     <section id="about-profile" className="relative scroll-mt-16 py-16 sm:py-24">
-      <SectionHeading kicker="01 · Profile" title="About Mabusubhani" />
+      <SectionHeading kicker="01 · Profile" title="About Me" />
       <div className="gutter grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         {/* Left editorial chapter dossier card (keeps portrait strictly once in the Hero above) */}
         <motion.div
@@ -93,7 +93,7 @@ export default function About({ onNavigate }: { onNavigate: (id: PageId) => void
           </motion.dl>
 
           <div className="mt-8">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">Domains & Interests</p>
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">What I Build &amp; Explore</p>
             <div className="flex flex-wrap gap-2">
               {profile.focusAreas.map((area) => (
                 <span key={area} className="glass rounded-full px-3.5 py-1.5 text-xs font-medium text-bone">
