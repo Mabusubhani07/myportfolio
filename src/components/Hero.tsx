@@ -41,7 +41,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
     <section
       id="top"
       ref={ref}
-      className="relative min-h-[100svh] overflow-hidden"
+      className="relative min-h-[84svh] overflow-hidden"
       onPointerMove={(e) => {
         if (!fine) return;
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
@@ -59,7 +59,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Full-bleed edge-aligned Hero layout — matches Navbar gutter with zero outer border gap */}
-      <div className="gutter relative z-[4] grid min-h-[100svh] w-full items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.75fr)] lg:gap-4 lg:pb-8 lg:pt-20">
+      <div className="gutter relative z-[4] grid min-h-[84svh] w-full items-center gap-6 pb-10 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.75fr)] lg:gap-4 lg:pb-6 lg:pt-20">
         {/* Left: Copy */}
         <motion.div
           className="order-2 flex flex-col justify-center lg:order-1"
@@ -158,40 +158,6 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
               </a>
             )}
           </motion.div>
-
-          {/* Balanced lower-hero highlights strip filling the vertical space cleanly */}
-          <motion.dl
-            variants={item}
-            className="mt-10 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3"
-          >
-            <button
-              type="button"
-              onClick={() => onNavigate('projects')}
-              className="group bg-ink-2/90 px-5 py-4 text-left transition hover:bg-white/[0.06]"
-            >
-              <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Selected Builds</dt>
-              <dd className="mt-1.5 font-display text-2xl leading-none tracking-wide text-bone">03 Projects</dd>
-              <dd className="mt-1 text-[11px] text-mist">StudyVerse · Axiom Map · B-Prism</dd>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('beyond-academics')}
-              className="group bg-ink-2/90 px-5 py-4 text-left transition hover:bg-white/[0.06]"
-            >
-              <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Social Initiative</dt>
-              <dd className="mt-1.5 font-display text-2xl leading-none tracking-wide text-bone">MCA · NSWS</dd>
-              <dd className="mt-1 text-[11px] text-mist">Under formal approval</dd>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('beyond-academics')}
-              className="group bg-ink-2/90 px-5 py-4 text-left transition hover:bg-white/[0.06]"
-            >
-              <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Leadership &amp; Writing</dt>
-              <dd className="mt-1.5 font-display text-2xl leading-none tracking-wide text-bone">Gemini · VSO</dd>
-              <dd className="mt-1 text-[11px] text-mist">Ambassador · Kindle &amp; Medium</dd>
-            </button>
-          </motion.dl>
         </motion.div>
 
         {/* Right: Transparent standing hands-folded 3D model — balanced full-bleed height, shoes fully visible */}
