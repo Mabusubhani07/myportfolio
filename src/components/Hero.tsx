@@ -59,7 +59,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Full-bleed edge-aligned Hero layout — matches Navbar gutter with zero outer border gap */}
-      <div className="gutter relative z-[4] grid min-h-[100svh] w-full items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:gap-8 lg:pb-8 lg:pt-20">
+      <div className="gutter relative z-[4] grid min-h-[100svh] w-full items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.75fr)] lg:gap-4 lg:pb-8 lg:pt-20">
         {/* Left: Copy */}
         <motion.div
           className="order-2 flex flex-col justify-center lg:order-1"
@@ -71,7 +71,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           <motion.h1
             variants={item}
             className="whitespace-nowrap font-display leading-[0.84] tracking-[0.02em] text-bone"
-            style={{ fontSize: 'clamp(2.8rem, 8.8vw, 9.4rem)' }}
+            style={{ fontSize: 'clamp(3.2rem, 11.4vw, 12.2rem)' }}
           >
             <span className="shimmer-text">{profile.brandPrimary}</span>
           </motion.h1>
