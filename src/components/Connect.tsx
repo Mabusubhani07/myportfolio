@@ -34,7 +34,7 @@ export default function Connect({
       ? [
           {
             label: 'LinkedIn',
-            value: 'Connect on LinkedIn',
+            value: 'linkedin.com/in/d-mabusubhani-25a815371',
             href: profile.links.linkedin,
             tag: 'Professional',
           },

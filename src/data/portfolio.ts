@@ -834,5 +834,6 @@ export const connectTopics = [
   'Freelancing Inquiry',
   'Google Gemini / Campus Event',
   'Technical Project',
+  'Writing & Articles',
   'General Connect',
 ] as const;

@@ -189,11 +189,30 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           <button
             type="button"
             onClick={() => scrollTo('#about-profile')}
-            aria-label="Scroll to About details"
+            aria-label="Scroll to About Me"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
           >
             ⓘ
           </button>
+        </motion.div>
+
+        {/* Direct verified social links */}
+        <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist">
+          {profile.links.linkedin && (
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+              LinkedIn <span className="text-crimson-2">↗</span>
+            </a>
+          )}
+          {profile.links.github && (
+            <a href={profile.links.github} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+              GitHub <span className="text-crimson-2">↗</span>
+            </a>
+          )}
+          {profile.links.medium && (
+            <a href={profile.links.medium} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+              Medium <span className="text-crimson-2">↗</span>
+            </a>
+          )}
         </motion.div>
       </motion.div>
 

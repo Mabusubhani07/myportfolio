@@ -281,7 +281,9 @@ function GalleryLightbox({
             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">
               {CATEGORY_LABELS[item.category]} · {index + 1} / {items.length}
             </span>
-            <span className="text-xs text-smoke">{item.date}</span>
+            <span className="text-xs text-smoke">
+              {item.date} <span className="hidden sm:inline">· ← → · ESC</span>
+            </span>
           </div>
           <h3 className="mt-2 font-display text-4xl leading-none tracking-wide text-bone">{item.title}</h3>
           <p className="mt-1 text-sm font-medium text-mist">{item.subtitle}</p>

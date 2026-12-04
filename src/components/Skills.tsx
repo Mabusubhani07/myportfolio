@@ -89,15 +89,18 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
       style={{ boxShadow: open ? `0 18px 50px -12px ${hue}55, 0 0 0 1px ${hue}66` : undefined }}
     >
       <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-60" style={{ background: hue }} />
-      <motion.span
-        className="relative flex h-12 w-12 items-center justify-center rounded-lg font-display text-2xl tracking-wide"
-        style={{ background: `${hue}1f`, color: hue, boxShadow: `inset 0 0 0 1px ${hue}55` }}
-        animate={open ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { rotate: 0, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        aria-hidden
-      >
-        {skill.mono}
-      </motion.span>
+      <div className="relative flex w-full items-start justify-between">
+        <motion.span
+          className="relative flex h-12 w-12 items-center justify-center rounded-lg font-display text-2xl tracking-wide"
+          style={{ background: `${hue}1f`, color: hue, boxShadow: `inset 0 0 0 1px ${hue}55` }}
+          animate={open ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { rotate: 0, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          aria-hidden
+        >
+          {skill.mono}
+        </motion.span>
+        <span className="text-xs text-smoke transition group-hover:text-bone">{open ? '−' : '+'}</span>
+      </div>
       <span className="relative mt-4 flex flex-wrap items-center gap-2 text-[15px] font-semibold text-bone">
         {skill.name}
         {skill.note && (

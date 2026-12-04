@@ -37,7 +37,10 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
             <span className="font-display text-xl leading-none text-crimson-2">{String(index + 1).padStart(2, '0')}</span>
             <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">PROJECT</span>
           </div>
-          <span className="absolute right-5 top-5 rounded border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-bold text-bone backdrop-blur sm:right-7 sm:top-7">
+          <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded border border-white/30 bg-black/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-bone backdrop-blur sm:right-7 sm:top-7">
+            {project.year.toLowerCase().includes('progress') && (
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson-2" />
+            )}
             {project.year}
           </span>
 

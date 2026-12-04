@@ -97,7 +97,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
           className="font-display leading-[0.84] text-bone drop-shadow-[0_8px_40px_rgba(0,0,0,0.85)]"
           style={{ fontSize: 'clamp(3.6rem, 15vw, 12.5rem)' }}
           initial={{ opacity: 0, scale: 1.24, filter: 'blur(20px)', letterSpacing: '0.36em' }}
-          animate={beat >= 1 ? { opacity: 1, scale: 1, filter: 'blur(0px)', letterSpacing: '0.04em', y: beat >= 3 ? '-12vh' : 0 } : {}}
+          animate={beat >= 1 ? { opacity: 1, scale: 1, filter: 'blur(0px)', letterSpacing: '0.04em', y: beat >= 3 ? '-10vh' : 0 } : {}}
           transition={{ duration: 1.2, ease: EASE }}
         >
           {profile.brandPrimary}
@@ -105,7 +105,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
         <motion.p
           className="mt-2 font-sans text-xs font-bold text-crimson-2 [text-shadow:0_2px_20px_rgba(0,0,0,0.9)] sm:text-lg"
           initial={{ opacity: 0, letterSpacing: '1.2em' }}
-          animate={beat >= 2 ? { opacity: 1, letterSpacing: '0.62em', y: beat >= 3 ? '-12vh' : 0 } : {}}
+          animate={beat >= 2 ? { opacity: 1, letterSpacing: '0.62em', y: beat >= 3 ? '-10vh' : 0 } : {}}
           transition={{ duration: 1.0, ease: EASE }}
         >
           PORTFOLIO
@@ -113,7 +113,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
       </div>
 
       {/* tagline + enter */}
-      <div className="absolute inset-x-0 bottom-[10vh] z-20 flex flex-col items-center gap-6 px-4 text-center">
+      <div className="absolute inset-x-0 bottom-[8vh] z-20 flex flex-col items-center gap-5 px-4 text-center">
         <motion.p
           className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-bone/90 sm:text-sm sm:tracking-[0.38em]"
           initial={{ opacity: 0, y: 14 }}
@@ -122,7 +122,12 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
         >
           {profile.tagline.join('  •  ')}
         </motion.p>
-        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={beat >= 5 ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 0.7, ease: EASE }}>
+        <motion.div
+          className="flex flex-col items-center gap-3"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={beat >= 5 ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
           <Magnetic>
             <button
               type="button"
@@ -134,6 +139,9 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
               ENTER PORTFOLIO <span className="text-base transition-transform group-hover:translate-x-1">→</span>
             </button>
           </Magnetic>
+          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.26em] text-smoke sm:block">
+            Press Enter to continue
+          </span>
         </motion.div>
       </div>
 

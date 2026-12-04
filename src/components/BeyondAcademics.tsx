@@ -18,6 +18,8 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
 
   const visible = filter === 'all' ? beyondAcademics : beyondAcademics.filter((item) => item.category === filter);
   const featuredInitiative = beyondAcademics.find((item) => item.featured);
+  const showSpotlight = Boolean(featuredInitiative && (filter === 'all' || filter === 'initiative-work'));
+  const gridItems = showSpotlight ? visible.filter((item) => !item.featured) : visible;
 
   return (
     <>
@@ -49,7 +51,7 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
       </PageBanner>
 
       {/* Featured Entrepreneurial Initiative Spotlight when viewing All or Initiative & Freelancing */}
-      {featuredInitiative && (filter === 'all' || filter === 'initiative-work') && (
+      {showSpotlight && featuredInitiative && (
         <section className="relative pb-6 pt-10 sm:pt-12">
           <div className="gutter">
             <motion.div
@@ -135,7 +137,7 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: EASE }}
             >
-              {visible.map((item, i) => (
+              {gridItems.map((item, i) => (
                 <motion.div
                   key={item.id}
                   initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}

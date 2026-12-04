@@ -74,7 +74,7 @@ export default function ProfileSelector({ onPick }: { onPick: (id: ProfileId) =>
             variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
           >
             <button type="button" onClick={() => onPick(p.id)} data-cursor="play" className="group flex flex-col items-center gap-3 text-center">
-              <span className="relative rounded-xl ring-2 ring-transparent transition duration-300 group-hover:scale-105 group-hover:ring-bone group-focus-visible:ring-bone">
+              <span className="relative rounded-xl ring-2 ring-transparent transition duration-300 group-hover:scale-105 group-hover:shadow-[0_0_45px_rgba(229,19,43,0.35)] group-hover:ring-bone group-focus-visible:ring-bone">
                 <ProfileAvatar id={p.id} />
                 {p.id === 'mabusubhani' && (
                   <span className="absolute -right-2 -top-2 rounded-full bg-crimson px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] text-white">

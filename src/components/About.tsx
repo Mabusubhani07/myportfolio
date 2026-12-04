@@ -41,7 +41,9 @@ export default function About({ onNavigate }: { onNavigate: (id: PageId) => void
                       <span className="font-display text-xl text-crimson-2">{String(idx + 1).padStart(2, '0')}</span>
                       <span className="text-sm font-medium text-bone transition group-hover:text-white">{p.title}</span>
                     </span>
-                    <span className="text-xs text-smoke transition group-hover:translate-x-1 group-hover:text-crimson-2">→</span>
+                    <span className="flex items-center gap-2 text-xs text-smoke transition group-hover:translate-x-1 group-hover:text-crimson-2">
+                      {p.id === 'about' && <span className="h-1.5 w-1.5 rounded-full bg-crimson-2" />}→
+                    </span>
                   </button>
                 ))}
               </div>
