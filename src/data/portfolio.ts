@@ -118,8 +118,8 @@ export const pages: PageConfig[] = [
  * -------------------------------------------------------------------------- */
 export const profile = {
   fullName: 'D Mabusubhani',
-  displayName: 'Mabusubhani',
-  brandPrimary: 'MABUSUBHANI',
+  displayName: 'D Mabusubhani',
+  brandPrimary: 'D MABUSUBHANI',
   brandTag: 'THE EXPERIENCE',
   originalLabel: 'MABUSUBHANI  ·  PORTFOLIO',
   degreeBadge: "CSE '29",

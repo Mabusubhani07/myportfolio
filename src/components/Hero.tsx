@@ -70,8 +70,8 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         >
           <motion.h1
             variants={item}
-            className="font-display leading-[0.84] tracking-[0.02em] text-bone"
-            style={{ fontSize: 'clamp(3.8rem, 11vw, 10.6rem)' }}
+            className="whitespace-nowrap font-display leading-[0.84] tracking-[0.02em] text-bone"
+            style={{ fontSize: 'clamp(2.8rem, 8.8vw, 9.4rem)' }}
           >
             <span className="shimmer-text">{profile.brandPrimary}</span>
           </motion.h1>
