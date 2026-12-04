@@ -27,8 +27,15 @@ export default function Navbar({
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
+    const delta = y - prev;
     setSolid(y > 40);
-    setHidden(y > 400 && y > prev && !menu && !mobileNav);
+    if (y <= 120 || menu || mobileNav) {
+      setHidden(false);
+    } else if (delta > 8 && y > 400) {
+      setHidden(true);
+    } else if (delta < -8) {
+      setHidden(false);
+    }
   });
 
   useEffect(() => {
