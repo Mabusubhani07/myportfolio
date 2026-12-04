@@ -33,7 +33,6 @@ export default function ContinueWatching({
     <section aria-labelledby="continue-title" className="relative z-10 border-t border-white/[0.06] pb-14 pt-8 sm:pt-12">
       <div className="gutter mb-4 flex items-end justify-between">
         <RevealText as="h2" text="Explore Portfolio" className="font-sans text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
-        <span className="hidden text-xs text-smoke sm:block">Six independently navigable sections</span>
       </div>
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-3 overflow-x-auto py-8 sm:gap-4" data-cursor={fine ? undefined : 'drag'}>

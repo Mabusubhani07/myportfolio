@@ -130,7 +130,7 @@ export const profile = {
   institutionFull: 'Manipal Academy of Higher Education, Bengaluru',
   location: 'Bengaluru, India',
   role: "B.Tech CSE '29 · MAHE BLRU",
-  tagline: ['Builder', 'Initiative', 'Writer', 'Markets'],
+  tagline: ['RAG Systems', 'Generative AI', 'Web Dev', 'DSA in Java'],
   intro:
     'Building 3D digital twins, Generative AI & RAG systems, and research tools with Java, JavaScript, and SQL — alongside a social development initiative, Kindle & Medium writing, and financial markets.',
   aboutQuote:

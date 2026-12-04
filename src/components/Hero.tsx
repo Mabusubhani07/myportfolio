@@ -4,7 +4,6 @@ import { profile, type PageId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
-import { ExperienceMark } from './Poster';
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } } };
 const item = {
@@ -56,11 +55,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
       </motion.div>
       <Particles className="z-[1]" />
 
-      {/* Bottom fade into page */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-ink to-transparent" />
+      {/* Subtle bottom fade behind content so shoes stay 100% visible */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Unified balanced layout — keeps copy & standing 3D model tightly paired on all screen widths */}
-      <div className="gutter relative z-[4] mx-auto grid min-h-[100svh] max-w-[1340px] items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-4 lg:pb-0 lg:pt-16">
+      <div className="gutter relative z-[4] mx-auto grid min-h-[100svh] max-w-[1340px] items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-4 lg:pb-8 lg:pt-20">
         {/* Left: Copy */}
         <motion.div
           className="order-2 flex flex-col justify-center lg:order-1 lg:pr-4"
@@ -69,9 +68,6 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={item} className="mb-3 text-lg">
-            <ExperienceMark />
-          </motion.div>
           <motion.h1
             variants={item}
             className="font-display leading-[0.84] tracking-[0.02em] text-bone"
@@ -79,11 +75,8 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           >
             <span className="shimmer-text">{profile.brandPrimary}</span>
           </motion.h1>
-          <motion.p variants={item} className="mt-1.5 font-sans text-xs font-bold tracking-[0.52em] text-crimson-2 sm:text-base sm:tracking-[0.6em]">
-            {profile.brandTag}
-          </motion.p>
 
-          <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
+          <motion.div variants={item} className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
             <span className="rounded border border-crimson-2/45 bg-crimson/10 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.16em] text-bone">
               MAHE BLRU · 2029 CSE
             </span>
@@ -149,13 +142,13 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
           </motion.div>
         </motion.div>
 
-        {/* Right: Transparent standing hands-folded 3D model — tightly paired, zero box or oval */}
+        {/* Right: Transparent standing hands-folded 3D model — balanced height, shoes fully visible */}
         <motion.div
-          className="order-1 flex h-[56svh] max-h-[620px] min-h-[380px] w-full items-end justify-center lg:order-2 lg:h-[88svh] lg:max-h-[820px] lg:justify-start"
+          className="order-1 flex h-[50svh] max-h-[540px] min-h-[340px] w-full items-center justify-center lg:order-2 lg:h-[74svh] lg:max-h-[660px]"
           style={{ y: imgY, scale: imgScale, opacity: fade }}
         >
           <motion.div
-            className="relative flex h-full w-full items-end justify-center lg:justify-center"
+            className="relative flex h-full w-full items-center justify-center"
             style={{ x: imgShiftX, y: imgShiftY }}
             initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -165,7 +158,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
               src="/assets/character/folded.webp"
               alt="Standing 3D model of Mabusubhani"
               draggable={false}
-              className="relative z-10 h-[96%] w-auto max-w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+              className="relative z-10 h-full w-auto max-w-full object-contain object-center"
             />
           </motion.div>
         </motion.div>
