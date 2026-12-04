@@ -5,7 +5,6 @@ import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { ExperienceMark } from './Poster';
-import CharacterTurntable from './CharacterTurntable';
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } } };
 const item = {
@@ -15,8 +14,8 @@ const item = {
 
 /**
  * Hero section — lives exclusively on the About page.
- * Features Mabusubhani's standing 3D character greeting visitors with "Namaste" on open
- * and smoothly folding arms afterward, with zero photo frame or label.
+ * Displays Mabusubhani's standing hands-folded 3D cutout freely in the crimson & purple
+ * Hero atmosphere — no box, no tags, no emoji, preserving the original cinematic parallax & lighting.
  */
 export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNavigate: (id: PageId) => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -24,14 +23,19 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
   const { scrollTo } = useSmoothScroll();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const figureY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const blackout = useTransform(scrollYProgress, [0.45, 1], [0, 1]);
 
-  // subtle background light parallax on desktop
+  // subtle pointer parallax (desktop)
   const mx = useMotionValue(0);
+  const my = useMotionValue(0);
   const px = useSpring(mx, { stiffness: 60, damping: 18 });
+  const py = useSpring(my, { stiffness: 60, damping: 18 });
+  const imgShiftX = useTransform(px, [-1, 1], [-10, 10]);
+  const imgShiftY = useTransform(py, [-1, 1], [-6, 6]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   return (
@@ -42,6 +46,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
       onPointerMove={(e) => {
         if (!fine) return;
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
+        my.set((e.clientY / window.innerHeight) * 2 - 1);
       }}
     >
       {/* Original black, crimson & purple atmosphere */}
@@ -56,12 +61,30 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         <span className="light-streak left-[55%] top-[44%] w-[30vw]" style={{ animationDelay: '5.2s' }} />
       </div>
 
-      {/* Individually standing 360°-rotatable 3D model — rendered ONLY on the About page */}
+      {/* Transparent standing hands-folded 3D model — no box, no tags, no emoji */}
       <motion.div
-        className="relative z-[4] mx-auto flex w-full items-center justify-center px-4 pt-20 sm:pt-24 lg:absolute lg:inset-y-0 lg:right-[3vw] lg:mx-0 lg:w-[44vw] lg:max-w-[560px] lg:px-0 lg:pt-12 xl:right-[5vw]"
-        style={{ y: figureY, opacity: fade }}
+        className="relative z-[2] mx-auto flex h-[62svh] max-h-[660px] min-h-[420px] w-full max-w-[440px] items-end justify-center pt-20 sm:h-[68svh] sm:pt-24 lg:absolute lg:bottom-0 lg:left-auto lg:right-[4vw] lg:top-16 lg:h-auto lg:max-h-none lg:w-[44vw] lg:max-w-[540px] lg:pt-0 xl:right-[6vw]"
+        style={{ y: imgY, scale: imgScale, opacity: fade }}
       >
-        <CharacterTurntable />
+        <motion.div
+          className="relative flex h-full w-full items-end justify-center lg:h-[86vh]"
+          style={{ x: imgShiftX, y: imgShiftY }}
+          initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1.25, ease: EASE, delay: 0.1 }}
+        >
+          {/* Ambient crimson & violet studio halo behind the cutout */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-[8%] left-1/2 h-[74%] w-[74%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_130px_rgba(229,19,43,0.36),inset_0_0_90px_rgba(124,58,237,0.22)]"
+          />
+          <img
+            src="/assets/character/folded.webp"
+            alt="Standing 3D model of Mabusubhani"
+            draggable={false}
+            className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_28px_60px_rgba(0,0,0,0.75)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+          />
+        </motion.div>
       </motion.div>
 
       {/* Readability gradients */}
