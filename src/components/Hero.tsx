@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { pages, profile, type PageId } from '../data/portfolio';
+import { profile, type PageId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -41,8 +41,6 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
   const chipX = useTransform(px, [-1, 1], [18, -18]);
   const chipY = useTransform(py, [-1, 1], [12, -12]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
-
-  const meta = [profile.degree, profile.institution, `${pages.length} Sections`];
 
   return (
     <section
@@ -106,11 +104,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.28em] text-crimson-2">B.TECH CSE · {profile.institution.toUpperCase()}</p>
+                <p className="text-[10px] font-bold tracking-[0.28em] text-crimson-2">PORTFOLIO</p>
                 <p className="font-display text-3xl leading-none tracking-wide text-bone">{profile.displayName}</p>
               </div>
               <span className="rounded border border-white/25 bg-black/40 px-2 py-0.5 text-[10px] font-bold tracking-wider text-bone backdrop-blur">
-                {profile.degreeBadge}
+                &apos;29
               </span>
             </div>
           </div>
@@ -149,13 +147,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         </motion.p>
 
         <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-          <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{profile.degreeBadge}</span>
-          {meta.map((m, i) => (
-            <span key={m} className="flex items-center gap-3">
-              {i > 0 && <span className="h-1 w-1 rounded-full bg-smoke" />}
-              {m}
-            </span>
-          ))}
+          <span className="rounded border border-crimson-2/45 bg-crimson/10 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.16em] text-bone">
+            MAHE BLRU · 2029 CSE
+          </span>
+          <span className="h-1 w-1 rounded-full bg-smoke" />
+          <span>{profile.location}</span>
         </motion.div>
 
         <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">

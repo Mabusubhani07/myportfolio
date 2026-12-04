@@ -122,15 +122,17 @@ export const profile = {
   brandPrimary: 'MABUSUBHANI',
   brandTag: 'THE EXPERIENCE',
   originalLabel: 'MABUSUBHANI  ·  PORTFOLIO',
-  degreeBadge: 'CSE',
+  degreeBadge: "CSE '29",
   degree: 'B.Tech Computer Science & Engineering',
+  batch: '2025 – 2029',
   institution: 'MAHE Bengaluru',
+  institutionShort: 'MAHE BLRU',
   institutionFull: 'Manipal Academy of Higher Education, Bengaluru',
   location: 'Bengaluru, India',
-  role: 'B.Tech Computer Science & Engineering Student',
-  tagline: ['B.Tech CSE', 'MAHE Bengaluru', 'Builder & Explorer'],
+  role: "B.Tech CSE '29 · MAHE BLRU",
+  tagline: ['Builder', 'Initiative', 'Writer', 'Markets'],
   intro:
-    'A B.Tech Computer Science and Engineering student at MAHE Bengaluru building 3D collaborative worlds, research mapping tools, and integrated document systems — while exploring entrepreneurial initiatives, campus leadership, community service, writing (Kindle editions & articles), and financial markets.',
+    'Building 3D collaborative worlds, research mapping tools, and integrated document systems — while driving an independent initiative, writing Kindle editions & Medium articles, and exploring financial markets.',
   aboutQuote:
     'Engineering meaningful software with curiosity and precision — bridging Computer Science, independent initiatives, writing, campus communities, and long-term market thinking.',
   /** Set your email address when ready (e.g., 'you@example.com'). */
@@ -153,8 +155,8 @@ export const profile = {
     alt: 'Portrait of Mabusubhani',
   },
   quickFacts: [
-    { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Undergraduate Degree' },
-    { label: 'Institution', value: 'MAHE Bengaluru', sub: 'Manipal Academy of Higher Education' },
+    { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Class of 2029' },
+    { label: 'Institution', value: 'MAHE BLRU', sub: 'Manipal Academy of Higher Education' },
     { label: 'Focus', value: 'Software & Systems Building', sub: 'StudyVerse · Axiom Map · B-Prism' },
     { label: 'Based In', value: 'Bengaluru, Karnataka', sub: 'India' },
   ],
@@ -167,8 +169,8 @@ export const profile = {
     'Financial Markets',
   ],
   heroChips: [
-    { text: 'B.Tech CSE', sub: 'Computer Science', pos: 'left-[-12%] top-[24%]', depth: 1 },
-    { text: 'MAHE Bengaluru', sub: 'Bengaluru, India', pos: 'right-[-10%] top-[4%]', depth: -1 },
+    { text: 'Independent Initiative', sub: 'MCA · NSWS Approval', pos: 'left-[-12%] top-[24%]', depth: 1 },
+    { text: 'Google Gemini', sub: 'Campus Ambassador', pos: 'right-[-10%] top-[4%]', depth: -1 },
     { text: 'StudyVerse · Axiom Map · B-Prism', sub: 'Selected Builds', pos: 'right-[-8%] bottom-[20%]', depth: 0.6 },
   ],
 };
@@ -189,7 +191,7 @@ export const education: EducationEntry[] = [
     school: 'Manipal Academy of Higher Education (MAHE)',
     place: 'Bengaluru, Karnataka',
     degree: 'Bachelor of Technology — Computer Science and Engineering',
-    period: 'Currently Pursuing',
+    period: '2025 – 2029 (Batch of 2029)',
     highlights: [
       'Pursuing undergraduate engineering studies in Computer Science and Engineering at MAHE Bengaluru.',
       'Building strong grounding across core computer science principles, algorithmic thinking, and practical software engineering.',
