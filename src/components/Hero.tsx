@@ -55,11 +55,6 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.28),transparent)] blur-2xl" />
       </motion.div>
       <Particles className="z-[1]" />
-      <div aria-hidden className="absolute inset-0 z-[1] overflow-hidden">
-        <span className="light-streak left-[40%] top-[22%] w-[50vw]" style={{ animationDelay: '1.2s' }} />
-        <span className="light-streak left-[30%] top-[64%] w-[40vw]" style={{ animationDelay: '3.6s' }} />
-        <span className="light-streak left-[55%] top-[44%] w-[30vw]" style={{ animationDelay: '5.2s' }} />
-      </div>
 
       {/* Bottom fade into page */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-ink to-transparent" />
@@ -170,7 +165,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
               src="/assets/character/folded.webp"
               alt="Standing 3D model of Mabusubhani"
               draggable={false}
-              className="relative z-10 h-[96%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_28px_60px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+              className="relative z-10 h-[96%] w-auto max-w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
             />
           </motion.div>
         </motion.div>
