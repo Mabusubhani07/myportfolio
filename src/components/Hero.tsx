@@ -35,11 +35,11 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
   const my = useMotionValue(0);
   const px = useSpring(mx, { stiffness: 60, damping: 18 });
   const py = useSpring(my, { stiffness: 60, damping: 18 });
-  const imgRotY = useTransform(px, [-1, 1], [-6, 6]);
-  const imgRotX = useTransform(py, [-1, 1], [5, -5]);
-  const imgShiftX = useTransform(px, [-1, 1], [-12, 12]);
-  const frameShiftX = useTransform(px, [-1, 1], [10, -10]);
-  const frameShiftY = useTransform(py, [-1, 1], [8, -8]);
+  const imgRotY = useTransform(px, [-1, 1], [-10, 10]);
+  const imgRotX = useTransform(py, [-1, 1], [8, -8]);
+  const imgShiftX = useTransform(px, [-1, 1], [-14, 14]);
+  const frameShiftX = useTransform(px, [-1, 1], [12, -12]);
+  const frameShiftY = useTransform(py, [-1, 1], [10, -10]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   return (
@@ -120,23 +120,23 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
             <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-[#b98bff]/50" />
           </motion.div>
 
-          {/* Seamless edge-dissolved authentic portrait (no hard box edges, no floating tags) */}
-          <div className="relative aspect-[4/5] w-[92%] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem]">
+          {/* Interactive 3D Studio Model Portrait — seamless obsidian blend, zero box edges */}
+          <motion.div
+            className="relative aspect-[3/4] w-[94%] overflow-hidden"
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformStyle: 'preserve-3d' }}
+          >
             <img
               src={profile.portrait.src}
               srcSet={profile.portrait.srcSet}
-              sizes="(max-width: 1024px) 380px, 500px"
+              sizes="(max-width: 1024px) 380px, 520px"
               alt={profile.portrait.alt}
-              className="h-full w-full object-cover object-top brightness-[0.9] contrast-[1.09] saturate-[0.92] [mask-image:radial-gradient(64%_70%_at_50%_40%,black_44%,rgba(0,0,0,0.72)_66%,transparent_98%)]"
-            />
-            {/* Crimson & deep purple studio rim light cast across the portrait edges */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_48%_at_86%_22%,rgba(229,19,43,0.34),transparent_68%),radial-gradient(55%_48%_at_14%_72%,rgba(124,58,237,0.32),transparent_68%)] mix-blend-screen"
+              className="h-full w-full object-cover object-top mix-blend-lighten [mask-image:radial-gradient(72%_78%_at_50%_44%,black_58%,rgba(0,0,0,0.75)_76%,transparent_98%)]"
             />
             {/* Smooth obsidian fade into the base */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-ink via-ink/65 to-transparent" />
-          </div>
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+          </motion.div>
 
           {/* Minimalist studio signature anchored cleanly at the base */}
           <div className="pointer-events-none absolute bottom-3 z-20 flex flex-col items-center text-center">

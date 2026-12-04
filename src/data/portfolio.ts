@@ -151,8 +151,8 @@ export const profile = {
   /** Personal portrait — displayed ONLY on the About page. */
   portrait: {
     src: '/assets/portrait-720.webp',
-    srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w',
-    alt: 'Portrait of Mabusubhani',
+    srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
+    alt: '3D studio portrait of Mabusubhani',
   },
   quickFacts: [
     { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Class of 2029' },
