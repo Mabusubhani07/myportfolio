@@ -164,23 +164,36 @@ function Experience() {
               )}
 
               {page === 'journey' && (
-                <>
-                  <PageBanner
-                    kicker="02 · Academics & Technical Stack"
-                    title="Academic & Technical Journey"
-                    subtitle="B.Tech Computer Science and Engineering at MAHE Bengaluru — academic progression, technical skill universe, and engineering hackathons."
-                  />
-                  <Scene id="journey-seasons" className="!py-0 sm:!py-0">
-                    <Seasons />
-                  </Scene>
-                  <Scene id="journey-skills" className="!py-0 sm:!py-0">
-                    <Skills />
-                  </Scene>
-                  <Scene id="journey-dossier" className="!py-0 sm:!py-0">
-                    <ResumeSection onView={() => setResumeOpen(true)} />
-                  </Scene>
-                  <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
-                </>
+                <div className="relative">
+                  {/* Full-page softly blended MAHE Bengaluru atmospheric campus backdrop */}
+                  <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+                    <img
+                      src="/assets/mahe-bengaluru.webp"
+                      alt=""
+                      className="h-full w-full object-cover object-center opacity-[0.18] grayscale contrast-[1.15] brightness-[0.68]"
+                    />
+                    <div className="absolute inset-0 bg-[radial-gradient(75%_65%_at_75%_30%,rgba(229,19,43,0.22),transparent_70%),radial-gradient(65%_65%_at_18%_82%,rgba(90,20,120,0.26),transparent_72%)] mix-blend-color" />
+                    <div className="absolute inset-0 bg-[radial-gradient(85%_80%_at_50%_45%,rgba(7,7,10,0.38)_0%,rgba(7,7,10,0.88)_100%)]" />
+                  </div>
+
+                  <div className="relative z-10">
+                    <PageBanner
+                      kicker="02 · Academics & Technical Stack"
+                      title="Academic & Technical Journey"
+                      subtitle="B.Tech Computer Science and Engineering at MAHE Bengaluru — academic progression, technical skill universe, and engineering hackathons."
+                    />
+                    <Scene id="journey-seasons" className="!py-0 sm:!py-0">
+                      <Seasons />
+                    </Scene>
+                    <Scene id="journey-skills" className="!py-0 sm:!py-0">
+                      <Skills />
+                    </Scene>
+                    <Scene id="journey-dossier" className="!py-0 sm:!py-0">
+                      <ResumeSection onView={() => setResumeOpen(true)} />
+                    </Scene>
+                    <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
+                  </div>
+                </div>
               )}
 
               {page === 'projects' && (

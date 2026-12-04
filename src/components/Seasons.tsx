@@ -10,21 +10,6 @@ export default function Seasons() {
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16">
-      {/* Subtle atmospheric MAHE Bengaluru campus silhouette / shadow blended into the right-side backdrop */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-0 w-full lg:w-[68%]">
-        <div className="relative h-full w-full [mask-image:radial-gradient(78%_76%_at_76%_54%,black_15%,rgba(0,0,0,0.45)_52%,transparent_84%)]">
-          <img
-            src="/assets/mahe-bengaluru.webp"
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover object-center opacity-[0.28] grayscale contrast-[1.2] brightness-[0.65]"
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(65%_65%_at_75%_45%,rgba(229,19,43,0.28),transparent_70%),radial-gradient(60%_60%_at_55%_80%,rgba(90,20,120,0.32),transparent_72%)] mix-blend-color" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink" />
-        </div>
-      </div>
-
       <div className="relative z-10">
         <SectionHeading
           kicker="Academic & Technical Timeline"
