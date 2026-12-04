@@ -14,8 +14,8 @@ const item = {
 
 /**
  * Hero section — lives exclusively on the About page.
- * Displays Mabusubhani's standing hands-folded 3D cutout freely in the crimson & purple
- * Hero atmosphere — no box, no tags, no emoji, preserving the original cinematic parallax & lighting.
+ * Pairs the hero typography tightly with Mabusubhani's transparent standing 3D model
+ * inside a balanced centered container (zero wide middle gap, zero box or oval).
  */
 export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNavigate: (id: PageId) => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -25,7 +25,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-26%']);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const blackout = useTransform(scrollYProgress, [0.45, 1], [0, 1]);
 
@@ -51,7 +51,7 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
     >
       {/* Original black, crimson & purple atmosphere */}
       <motion.div aria-hidden className="absolute inset-0" style={{ x: glowX }}>
-        <div className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl lg:right-[-4%] lg:w-[60vw]" />
+        <div className="absolute right-[-6%] top-[-10%] h-[90vh] w-[75vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl lg:right-[2%] lg:w-[54vw]" />
         <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.28),transparent)] blur-2xl" />
       </motion.div>
       <Particles className="z-[1]" />
@@ -61,118 +61,120 @@ export default function Hero({ onPlay, onNavigate }: { onPlay: () => void; onNav
         <span className="light-streak left-[55%] top-[44%] w-[30vw]" style={{ animationDelay: '5.2s' }} />
       </div>
 
-      {/* Transparent standing hands-folded 3D model — no box, no tags, no emoji */}
-      <motion.div
-        className="relative z-[2] mx-auto flex h-[62svh] max-h-[660px] min-h-[420px] w-full max-w-[440px] items-end justify-center pt-20 sm:h-[68svh] sm:pt-24 lg:absolute lg:bottom-0 lg:left-auto lg:right-[4vw] lg:top-16 lg:h-auto lg:max-h-none lg:w-[44vw] lg:max-w-[540px] lg:pt-0 xl:right-[6vw]"
-        style={{ y: imgY, scale: imgScale, opacity: fade }}
-      >
-        <motion.div
-          className="relative flex h-full w-full items-end justify-center lg:h-[86vh]"
-          style={{ x: imgShiftX, y: imgShiftY }}
-          initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.25, ease: EASE, delay: 0.1 }}
-        >
-          <img
-            src="/assets/character/folded.webp"
-            alt="Standing 3D model of Mabusubhani"
-            draggable={false}
-            className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_28px_60px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
-          />
-        </motion.div>
-      </motion.div>
-
-      {/* Readability gradients */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.72)_34%,transparent_58%)] lg:block" />
+      {/* Bottom fade into page */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-ink to-transparent" />
 
-      {/* Copy */}
-      <motion.div
-        className="gutter relative z-[4] flex flex-col justify-end pb-16 pt-8 sm:pb-20 lg:min-h-[100svh] lg:max-w-[54vw] lg:justify-center lg:pb-0 lg:pt-24"
-        style={{ y: textY, opacity: fade }}
-        variants={container}
-        initial="hidden"
-        animate="show"
-      >
-        <motion.div variants={item} className="mb-3 text-lg">
-          <ExperienceMark />
-        </motion.div>
-        <motion.h1
-          variants={item}
-          className="font-display leading-[0.84] tracking-[0.02em] text-bone"
-          style={{ fontSize: 'clamp(3.4rem, 10.5vw, 9.6rem)' }}
+      {/* Unified balanced layout — keeps copy & standing 3D model tightly paired on all screen widths */}
+      <div className="gutter relative z-[4] mx-auto grid min-h-[100svh] max-w-[1340px] items-center gap-6 pb-14 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-4 lg:pb-0 lg:pt-16">
+        {/* Left: Copy */}
+        <motion.div
+          className="order-2 flex flex-col justify-center lg:order-1 lg:pr-4"
+          style={{ y: textY, opacity: fade }}
+          variants={container}
+          initial="hidden"
+          animate="show"
         >
-          <span className="shimmer-text">{profile.brandPrimary}</span>
-        </motion.h1>
-        <motion.p variants={item} className="mt-1.5 font-sans text-xs font-bold tracking-[0.52em] text-crimson-2 sm:text-base sm:tracking-[0.6em]">
-          {profile.brandTag}
-        </motion.p>
-
-        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-          <span className="rounded border border-crimson-2/45 bg-crimson/10 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.16em] text-bone">
-            MAHE BLRU · 2029 CSE
-          </span>
-          <span className="h-1 w-1 rounded-full bg-smoke" />
-          <span>{profile.location}</span>
-        </motion.div>
-
-        <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
-          {profile.tagline.join(' • ')}
-        </motion.p>
-
-        <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
-          {profile.intro}
-        </motion.p>
-
-        <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-          <Magnetic>
-            <button
-              type="button"
-              data-cursor="play"
-              onClick={onPlay}
-              className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
-            >
-              Quick Overview <span>→</span>
-            </button>
-          </Magnetic>
-          <Magnetic>
-            <button
-              type="button"
-              onClick={() => onNavigate('projects')}
-              className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
-            >
-              <span className="text-xl leading-none">＋</span> Explore Projects
-            </button>
-          </Magnetic>
-          <button
-            type="button"
-            onClick={() => scrollTo('#about-profile')}
-            aria-label="Scroll to About Me"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
+          <motion.div variants={item} className="mb-3 text-lg">
+            <ExperienceMark />
+          </motion.div>
+          <motion.h1
+            variants={item}
+            className="font-display leading-[0.84] tracking-[0.02em] text-bone"
+            style={{ fontSize: 'clamp(3.4rem, 9.6vw, 9.2rem)' }}
           >
-            ⓘ
-          </button>
+            <span className="shimmer-text">{profile.brandPrimary}</span>
+          </motion.h1>
+          <motion.p variants={item} className="mt-1.5 font-sans text-xs font-bold tracking-[0.52em] text-crimson-2 sm:text-base sm:tracking-[0.6em]">
+            {profile.brandTag}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
+            <span className="rounded border border-crimson-2/45 bg-crimson/10 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.16em] text-bone">
+              MAHE BLRU · 2029 CSE
+            </span>
+            <span className="h-1 w-1 rounded-full bg-smoke" />
+            <span>{profile.location}</span>
+          </motion.div>
+
+          <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
+            {profile.tagline.join(' • ')}
+          </motion.p>
+
+          <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
+            {profile.intro}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+            <Magnetic>
+              <button
+                type="button"
+                data-cursor="play"
+                onClick={onPlay}
+                className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
+              >
+                Quick Overview <span>→</span>
+              </button>
+            </Magnetic>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => onNavigate('projects')}
+                className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
+              >
+                <span className="text-xl leading-none">＋</span> Explore Projects
+              </button>
+            </Magnetic>
+            <button
+              type="button"
+              onClick={() => scrollTo('#about-profile')}
+              aria-label="Scroll to About Me"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
+            >
+              ⓘ
+            </button>
+          </motion.div>
+
+          {/* Direct verified social links */}
+          <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist">
+            {profile.links.linkedin && (
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+                LinkedIn <span className="text-crimson-2">↗</span>
+              </a>
+            )}
+            {profile.links.github && (
+              <a href={profile.links.github} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+                GitHub <span className="text-crimson-2">↗</span>
+              </a>
+            )}
+            {profile.links.medium && (
+              <a href={profile.links.medium} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
+                Medium <span className="text-crimson-2">↗</span>
+              </a>
+            )}
+          </motion.div>
         </motion.div>
 
-        {/* Direct verified social links */}
-        <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist">
-          {profile.links.linkedin && (
-            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
-              LinkedIn <span className="text-crimson-2">↗</span>
-            </a>
-          )}
-          {profile.links.github && (
-            <a href={profile.links.github} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
-              GitHub <span className="text-crimson-2">↗</span>
-            </a>
-          )}
-          {profile.links.medium && (
-            <a href={profile.links.medium} target="_blank" rel="noreferrer" data-cursor="link" className="transition hover:text-bone">
-              Medium <span className="text-crimson-2">↗</span>
-            </a>
-          )}
+        {/* Right: Transparent standing hands-folded 3D model — tightly paired, zero box or oval */}
+        <motion.div
+          className="order-1 flex h-[56svh] max-h-[620px] min-h-[380px] w-full items-end justify-center lg:order-2 lg:h-[88svh] lg:max-h-[820px] lg:justify-start"
+          style={{ y: imgY, scale: imgScale, opacity: fade }}
+        >
+          <motion.div
+            className="relative flex h-full w-full items-end justify-center lg:justify-center"
+            style={{ x: imgShiftX, y: imgShiftY }}
+            initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 1.25, ease: EASE, delay: 0.1 }}
+          >
+            <img
+              src="/assets/character/folded.webp"
+              alt="Standing 3D model of Mabusubhani"
+              draggable={false}
+              className="relative z-10 h-[96%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_28px_60px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+            />
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: blackout }} />
     </section>
