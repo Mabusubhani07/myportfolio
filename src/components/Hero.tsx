@@ -225,15 +225,15 @@ function FloatChip({
   const y = useTransform(my, (n: number) => n * depth);
   return (
     <motion.div
-      className={`glass absolute hidden rounded-xl px-4 py-2.5 lg:block ${pos}`}
+      className={`absolute z-10 hidden rounded-xl border border-white/15 bg-ink/85 px-4 py-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-xl lg:block ${pos}`}
       style={{ x, y }}
       initial={{ opacity: 0, filter: 'blur(6px)' }}
       animate={{ opacity: 1, filter: 'blur(0px)' }}
       transition={{ duration: 0.9, delay: 1.0 + index * 0.16, ease: EASE }}
     >
       <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}>
-        <p className="text-sm font-semibold text-bone">{text}</p>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-mist">{sub}</p>
+        <p className="whitespace-nowrap text-sm font-semibold text-bone">{text}</p>
+        <p className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.2em] text-crimson-2/90">{sub}</p>
       </motion.div>
     </motion.div>
   );

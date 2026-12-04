@@ -170,9 +170,9 @@ export const profile = {
     'Mutual Funds & Trading',
   ],
   heroChips: [
-    { text: 'B.Tech CSE', sub: 'Computer Science & Engineering', pos: 'left-[-6%] top-[20%]', depth: 1 },
-    { text: 'MAHE Bengaluru', sub: 'Manipal Academy of Higher Education', pos: 'right-[-6%] top-[12%]', depth: -1 },
-    { text: 'StudyVerse · Axiom Map · B-Prism', sub: 'Selected Builds', pos: 'right-[-4%] bottom-[22%]', depth: 0.6 },
+    { text: 'B.Tech CSE', sub: 'Computer Science', pos: 'left-[-12%] top-[24%]', depth: 1 },
+    { text: 'MAHE Bengaluru', sub: 'Bengaluru, India', pos: 'right-[-10%] top-[4%]', depth: -1 },
+    { text: 'StudyVerse · Axiom Map · B-Prism', sub: 'Selected Builds', pos: 'right-[-8%] bottom-[20%]', depth: 0.6 },
   ],
 };
 
