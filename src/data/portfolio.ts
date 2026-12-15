@@ -73,9 +73,9 @@ export const pages: PageConfig[] = [
     title: 'Projects',
     shortNav: 'Projects',
     episodeCode: 'Section 03',
-    glyph: '04',
-    meta: 'MAAB Tech Studio • AxiomMap • StudyVerse • B-Prism',
-    description: 'Live web platforms, 3D digital twins, research mapping, and investigative document systems.',
+    glyph: '03',
+    meta: 'AxiomMap • StudyVerse • B-Prism',
+    description: 'Private research engine & file vault, 3D university digital twin, and integrated investigation systems.',
     palette: palettes.obsidianCrimson,
   },
   {
@@ -157,7 +157,7 @@ export const profile = {
   quickFacts: [
     { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Class of 2029' },
     { label: 'Institution', value: 'MAHE BLRU', sub: 'Manipal Academy of Higher Education' },
-    { label: 'Focus', value: 'Software & Systems Building', sub: 'MAAB Tech Studio · AxiomMap · StudyVerse' },
+    { label: 'Focus', value: 'Software & Systems Building', sub: 'AxiomMap · StudyVerse · B-Prism' },
     { label: 'Based In', value: 'Bengaluru, Karnataka', sub: 'India' },
   ],
   focusAreas: [
@@ -379,36 +379,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'maab-tech-studio',
-    kind: 'STUDIO',
-    title: 'MAAB Tech Studio',
-    year: 'Live',
-    genre: 'Creative Studio • Visuals • Motion',
-    status: 'Live Creative & Tech Studio',
-    logline:
-      'A creative studio bringing words, visuals, and motion together to turn imagination into experience — crafting stories and digital work that stay.',
-    stack: ['Creative Studio', 'Words & Visuals', 'Motion', 'Web Experience'],
-    highlights: [
-      'MAAB Tech Studio — turning imagination into experience by uniting words, visuals, and motion into memorable digital stories.',
-      'Dedicated studio showcase spanning Services, Our Work, Process, Samples, and direct client project collaboration.',
-    ],
-    features: [
-      'Words, visuals, and motion crafted into cohesive studio experiences',
-      'End-to-end showcase across Services, Work, Process, and Samples',
-      'Live studio web presence deployed on Vercel',
-    ],
-    metrics: [
-      { value: 'STUDIO', label: 'MAAB Tech Studio' },
-      { value: 'LIVE', label: 'Deployed on Vercel' },
-      { value: 'CREATE', label: 'Words · Visuals · Motion' },
-    ],
-    previewImage: '/assets/projects/maabtechstudio.webp',
-    github: '',
-    liveUrl: 'https://maabtechstudio.vercel.app',
-    palette: palettes.crimson,
-    motif: 'shield',
-  },
-  {
     id: 'axiom-map',
     title: 'AxiomMap',
     year: 'Live',
@@ -515,6 +485,8 @@ export type BeyondItem = {
   tags: string[];
   /** Authentic documentary photograph for the card & modal backdrop. */
   imageUrl?: string;
+  /** Optional dedicated brand emblem visual (e.g. Google Student Ambassador). */
+  brandVisual?: 'google-ambassador';
   link?: string;
   linkLabel?: string;
   featured?: boolean;
@@ -556,19 +528,19 @@ export const beyondAcademics: BeyondItem[] = [
     number: '02',
     category: 'initiative-work',
     categoryLabel: 'Initiative & Freelancing',
-    kicker: 'Independent Work',
-    title: 'Freelancing',
-    roleOrStatus: 'Independent Freelancer',
+    kicker: 'MAAB Tech Studio',
+    title: 'Freelancing · MAAB Tech Studio',
+    roleOrStatus: 'Independent Creative & Tech Studio · Live on Vercel',
     summary:
-      'Taking on independent projects and client work to apply technical and creative problem-solving skills in real-world scenarios and deliver reliable outcomes end-to-end.',
+      'Running MAAB Tech Studio for independent freelancing and client work — bringing words, visuals, motion, and software engineering together to turn imagination into experience.',
     highlights: [
-      'Managing project scoping, communication, and execution independently.',
-      'Turning practical client requirements into clean, dependable deliverables.',
+      'MAAB Tech Studio — independent freelancing studio covering Services, Our Work, Process, Samples, and end-to-end client delivery.',
+      'Managing project scoping, communication, creative direction, and technical execution independently from concept to launch.',
     ],
-    tags: ['Freelancing', 'Client Delivery', 'Problem Solving'],
-    imageUrl: '/assets/beyond/freelancing.webp',
-    link: '',
-    linkLabel: 'View Work',
+    tags: ['MAAB Tech Studio', 'Freelancing', 'Client Delivery', 'Web & Motion'],
+    imageUrl: '/assets/projects/maabtechstudio.webp',
+    link: 'https://maabtechstudio.vercel.app',
+    linkLabel: 'Visit Studio',
     palette: palettes.obsidianCrimson,
   },
   {
@@ -577,16 +549,16 @@ export const beyondAcademics: BeyondItem[] = [
     category: 'campus-community',
     categoryLabel: 'Campus & VSO',
     kicker: 'Campus Leadership',
-    title: 'Google Gemini Campus Ambassador',
-    roleOrStatus: 'MAHE Bengaluru',
+    title: 'Google Student Ambassador',
+    roleOrStatus: 'Google Gemini · MAHE Bengaluru',
     summary:
-      'Representing the Google Gemini ecosystem on campus at MAHE Bengaluru — fostering student awareness around AI tools, practical workflows, and collaborative learning.',
+      'Representing the Google Gemini ecosystem as a Google Student Ambassador at MAHE Bengaluru — fostering student awareness around AI tools, practical workflows, and collaborative learning.',
     highlights: [
       'Connecting fellow students at MAHE Bengaluru with modern AI tools and practical learning workflows.',
       'Encouraging campus-wide curiosity and hands-on experimentation with the Google Gemini ecosystem.',
     ],
-    tags: ['Google Gemini', 'Campus Ambassador', 'AI Community', 'MAHE Bengaluru'],
-    imageUrl: '/assets/beyond/gemini.webp',
+    tags: ['Google Student Ambassador', 'Google Gemini', 'AI Community', 'MAHE Bengaluru'],
+    brandVisual: 'google-ambassador',
     link: '',
     linkLabel: 'Community Highlights',
     palette: palettes.violet,
@@ -778,23 +750,23 @@ export const introSlides: IntroSlide[] = [
     kicker: 'Projects',
     title: 'Selected Builds',
     lines: [
-      'MAAB Tech Studio — live studio platform on Vercel',
       'AxiomMap — private research engine, file vault & notes',
-      'StudyVerse & B-Prism — 3D digital twin & investigation systems',
+      'StudyVerse — 3D collaborative study in a university digital twin',
+      'B-Prism — integrated documents & investigation project (in progress)',
     ],
-    chips: ['MAAB Tech Studio', 'AxiomMap', 'StudyVerse', 'B-Prism'],
+    chips: ['AxiomMap', 'StudyVerse', 'B-Prism'],
   },
   {
     kicker: 'Beyond Academics',
-    title: 'Agri-Tech & Work',
-    lines: ['Building an Agri-Tech Initiative (under MCA · NSWS approval)', 'Delivering real-world solutions through freelancing'],
-    chips: ['Agri-Tech Initiative', 'Freelancing'],
+    title: 'Agri-Tech & Studio',
+    lines: ['Building an Agri-Tech Initiative (under MCA · NSWS approval)', 'Freelancing & client studio via MAAB Tech Studio'],
+    chips: ['Agri-Tech Initiative', 'MAAB Tech Studio'],
   },
   {
     kicker: 'Campus & Community',
     title: 'Lead & Serve',
-    lines: ['Google Gemini Campus Ambassador at MAHE Bengaluru', 'Member of the Volunteer Services Organization (VSO)'],
-    chips: ['Google Gemini Ambassador', 'VSO Member'],
+    lines: ['Google Student Ambassador (Gemini) at MAHE Bengaluru', 'Member of the Volunteer Services Organization (VSO)'],
+    chips: ['Google Student Ambassador', 'VSO Member'],
   },
   {
     kicker: 'Financial Perspective',
@@ -841,7 +813,7 @@ export const viewerProfiles: ViewerProfile[] = [
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'MAAB Tech Studio, AxiomMap & StudyVerse first',
+    blurb: 'AxiomMap, StudyVerse & B-Prism first',
     glyph: '</>',
     color: '#ff3d5a',
     startPage: 'projects',

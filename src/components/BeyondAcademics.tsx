@@ -26,7 +26,7 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
       <PageBanner
         kicker="04 · Beyond The Classroom"
         title="Beyond Academics"
-        subtitle="Agri-Tech initiative (MCA · NSWS), independent freelancing, Google Gemini campus ambassadorship, VSO membership, Kindle editions & Medium articles, mutual fund investing, and trading interests."
+        subtitle="Agri-Tech initiative (MCA · NSWS), freelancing via MAAB Tech Studio, Google Student Ambassador (Gemini), VSO membership, Kindle editions & Medium articles, and mutual fund investing & trading."
       >
         <div className="rail -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] pt-2" role="tablist" aria-label="Beyond Academics categories">
           {beyondCategories.map((c) => {
@@ -187,13 +187,15 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
                     >
                       <div className="relative aspect-[16/9] overflow-hidden">
                         <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-cine)] group-hover:scale-110">
-                          {item.imageUrl ? (
+                          {item.brandVisual === 'google-ambassador' ? (
+                            <GoogleAmbassadorArt palette={item.palette} number={item.number} />
+                          ) : item.imageUrl ? (
                             <div className="absolute inset-0 bg-ink">
                               <img
                                 src={item.imageUrl}
                                 alt={item.title}
                                 loading="lazy"
-                                className="h-full w-full object-cover object-center"
+                                className="h-full w-full object-cover object-top"
                               />
                               <div
                                 aria-hidden
@@ -304,9 +306,11 @@ function BeyondModal({
         transition={{ duration: 0.45, ease: EASE }}
       >
         <div className="relative h-56 overflow-hidden">
-          {item.imageUrl ? (
+          {item.brandVisual === 'google-ambassador' ? (
+            <GoogleAmbassadorArt palette={item.palette} number={item.number} compact />
+          ) : item.imageUrl ? (
             <div className="absolute inset-0 bg-ink">
-              <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover object-center" />
+              <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover object-top" />
               <div
                 aria-hidden
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,10,0.32)_0%,rgba(7,7,10,0.24)_38%,rgba(13,12,18,0.88)_80%,rgba(13,12,18,0.98)_100%)]"
@@ -382,5 +386,75 @@ function BeyondModal({
         </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+/** Crisp dark-studio Google Student Ambassador emblem with official Google G & Gemini star. */
+function GoogleAmbassadorArt({
+  palette,
+  number,
+  compact = false,
+}: {
+  palette: BeyondItem['palette'];
+  number: string;
+  compact?: boolean;
+}) {
+  return (
+    <PosterBackdrop palette={palette}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px]"
+      />
+      <div
+        className={`absolute inset-x-0 flex items-center justify-center ${
+          compact ? 'top-6' : 'top-10 sm:top-11'
+        }`}
+      >
+        <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-black/55 px-4 py-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.55)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-3">
+          {/* Official 4-color Google G mark */}
+          <svg viewBox="0 0 48 48" className={compact ? 'h-9 w-9 shrink-0' : 'h-10 w-10 shrink-0'} aria-hidden>
+            <path
+              fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+            />
+            <path
+              fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+            />
+          </svg>
+          <div className="h-7 w-px bg-white/15" />
+          <div className="text-left">
+            <div className="flex items-center gap-1.5">
+              <span className="font-sans text-[13px] font-semibold tracking-tight text-white">Google</span>
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
+                <defs>
+                  <linearGradient id="gemini-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#4285F4" />
+                    <stop offset="50%" stopColor="#9B72CB" />
+                    <stop offset="100%" stopColor="#D96570" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#gemini-spark)"
+                  d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"
+                />
+              </svg>
+            </div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-bone/75">Student Ambassador</p>
+          </div>
+        </div>
+      </div>
+      <span className="pointer-events-none absolute -bottom-7 right-3 select-none font-display text-[8.5rem] leading-none text-white/[0.08]">
+        {number}
+      </span>
+    </PosterBackdrop>
   );
 }
