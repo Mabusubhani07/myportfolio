@@ -356,6 +356,8 @@ export type Metric = { value: string; label: string };
 
 export type Project = {
   id: string;
+  /** Card badge & modal label override (defaults to 'PROJECT'; e.g. 'STUDIO' for MAAB Tech Studio). */
+  kind?: 'PROJECT' | 'STUDIO';
   title: string;
   year: string;
   genre: string;
@@ -378,26 +380,27 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'maab-tech-studio',
+    kind: 'STUDIO',
     title: 'MAAB Tech Studio',
     year: 'Live',
-    genre: 'Web Platform • Tech Studio • Auth',
-    status: 'Deployed on Vercel',
+    genre: 'Creative Studio • Visuals • Motion',
+    status: 'Live Creative & Tech Studio',
     logline:
-      'A dedicated web studio platform with verified Google OAuth, email/password, and magic-link authentication gating entry into MAAB Tech Studio.',
-    stack: ['Web Platform', 'Google OAuth', 'Magic Link Auth', 'Vercel'],
+      'A creative studio bringing words, visuals, and motion together to turn imagination into experience — crafting stories and digital work that stay.',
+    stack: ['Creative Studio', 'Words & Visuals', 'Motion', 'Web Experience'],
     highlights: [
-      'Designed and deployed MAAB Tech Studio with a clean editorial entry portal supporting Sign In, Sign Up, Google verification, and Magic Link access.',
-      'Hosted live on Vercel with a minimalist high-contrast interface built for studio projects and client/member access.',
+      'MAAB Tech Studio — turning imagination into experience by uniting words, visuals, and motion into memorable digital stories.',
+      'Dedicated studio showcase spanning Services, Our Work, Process, Samples, and direct client project collaboration.',
     ],
     features: [
-      'Google OAuth, Email/Password, and Magic Link authentication flows',
-      'Clean editorial sign-in gateway experience',
-      'Live production deployment on Vercel',
+      'Words, visuals, and motion crafted into cohesive studio experiences',
+      'End-to-end showcase across Services, Work, Process, and Samples',
+      'Live studio web presence deployed on Vercel',
     ],
     metrics: [
+      { value: 'STUDIO', label: 'MAAB Tech Studio' },
       { value: 'LIVE', label: 'Deployed on Vercel' },
-      { value: 'AUTH', label: 'Google, Email & Magic Link' },
-      { value: 'STUDIO', label: 'MAAB Tech Studio platform' },
+      { value: 'CREATE', label: 'Words · Visuals · Motion' },
     ],
     previewImage: '/assets/projects/maabtechstudio.webp',
     github: '',

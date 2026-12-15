@@ -80,7 +80,8 @@ export default function ProjectModal({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.25 }}
               >
-                <span className="font-display text-xl tracking-normal text-crimson-2">M</span> PROJECT OVERVIEW
+                <span className="font-display text-xl tracking-normal text-crimson-2">M</span>{' '}
+                {project.kind === 'STUDIO' ? 'STUDIO OVERVIEW' : 'PROJECT OVERVIEW'}
               </motion.p>
               <motion.h2
                 id={`title-${project.id}-modal`}
@@ -130,7 +131,7 @@ export default function ProjectModal({
                       data-cursor="link"
                       className="glass flex min-h-12 items-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
                     >
-                      Live Preview ↗
+                      {project.kind === 'STUDIO' ? 'Visit Studio ↗' : 'Live Preview ↗'}
                     </a>
                   </Magnetic>
                 )}
@@ -160,7 +161,9 @@ export default function ProjectModal({
 
             <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr]">
               <motion.section variants={block}>
-                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Project Notes</h3>
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                  {project.kind === 'STUDIO' ? 'Studio Notes' : 'Project Notes'}
+                </h3>
                 <ul className="space-y-4">
                   {project.highlights.map((b) => (
                     <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-bone/85">
@@ -172,7 +175,9 @@ export default function ProjectModal({
               </motion.section>
               <div className="space-y-10">
                 <motion.section variants={block}>
-                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Tech Stack</h3>
+                  <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                    {project.kind === 'STUDIO' ? 'Focus & Craft' : 'Tech Stack'}
+                  </h3>
                   <div className="flex flex-wrap gap-2">
                     {project.stack.map((t) => (
                       <span key={t} className="glass rounded-full px-3 py-1.5 text-sm font-medium text-bone">
