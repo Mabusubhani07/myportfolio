@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { profile, type PageId } from '../data/portfolio';
 import { EASE, Magnetic, Particles } from './fx';
-import { ExperienceMark } from './Poster';
 
 export default function FinalCTA({
   onNavigate,
@@ -126,9 +125,6 @@ export default function FinalCTA({
       </div>
 
       <footer className="absolute inset-x-0 bottom-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
-        <div className="mb-2 text-base">
-          <ExperienceMark />
-        </div>
         <p className="text-[11px] leading-relaxed text-smoke">
           © {new Date().getFullYear()} {profile.brandPrimary} — {profile.brandTag}. {profile.degree}, {profile.institution}.
         </p>

@@ -2,7 +2,6 @@ import type { MouseEvent, ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { pages, profile, type PageId } from '../data/portfolio';
 import { EASE, Magnetic, Particles, RevealText } from './fx';
-import { ExperienceMark } from './Poster';
 
 /** Atmospheric crimson & purple opening banner for standalone pages. */
 export function PageBanner({
@@ -114,9 +113,6 @@ export function PageFooter({
         {/* Quick 6-page index & brand footer */}
         <div className="flex flex-col items-start justify-between gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center">
           <div>
-            <div className="mb-2 text-base">
-              <ExperienceMark />
-            </div>
             <p className="text-xs text-smoke">
               © {new Date().getFullYear()} {profile.brandPrimary} — {profile.brandTag} · {profile.degree}, {profile.institution}.
             </p>

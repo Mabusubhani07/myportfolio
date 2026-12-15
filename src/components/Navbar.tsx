@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { pages, viewerProfiles, type PageId, type ProfileId } from '../data/portfolio';
-import { ExperienceMark } from './Poster';
 import { ProfileAvatar } from './ProfileSelector';
 import { EASE } from './fx';
 
@@ -71,16 +70,7 @@ export default function Navbar({
           solid || mobileNav ? 'bg-ink/85 backdrop-blur-xl' : 'bg-gradient-to-b from-black/85 to-transparent'
         }`}
       >
-        <a
-          href="/about"
-          onClick={(e) => handleLink(e, 'about')}
-          className="shrink-0 text-[20px] sm:text-[22px]"
-          aria-label="D Mabusubhani — Portfolio (About)"
-        >
-          <ExperienceMark />
-        </a>
-
-        <nav className="hidden flex-1 items-center justify-evenly gap-2 px-4 lg:flex xl:px-8" aria-label="Primary pages">
+        <nav className="hidden flex-1 items-center justify-evenly gap-2 pr-4 lg:flex xl:pr-8" aria-label="Primary pages">
           {pages.map((p) => (
             <NavLink
               key={p.id}
@@ -93,7 +83,7 @@ export default function Navbar({
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2.5 sm:gap-3 lg:ml-0">
           <button
             type="button"
             onClick={onReplay}
