@@ -61,11 +61,36 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
             >
               <Tilt max={3.5} className="group rounded-2xl">
                 <article className="relative overflow-hidden rounded-2xl ring-1 ring-white/15 transition duration-500 group-hover:ring-crimson-2/60">
-                  <PosterBackdrop palette={featuredInitiative.palette}>
-                    <span className="pointer-events-none absolute -bottom-10 right-4 select-none font-display text-[13rem] leading-none text-white/[0.06] sm:text-[18rem]">
-                      01
-                    </span>
-                  </PosterBackdrop>
+                  {featuredInitiative.imageUrl ? (
+                    <div className="absolute inset-0 overflow-hidden bg-ink">
+                      <img
+                        src={featuredInitiative.imageUrl}
+                        alt={featuredInitiative.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-center opacity-55 transition-transform duration-[1.4s] ease-[var(--ease-cine)] group-hover:scale-[1.04]"
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-[linear-gradient(105deg,rgba(7,7,10,0.92)_0%,rgba(7,7,10,0.72)_48%,rgba(7,7,10,0.82)_100%)]"
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 opacity-45"
+                        style={{
+                          background: `radial-gradient(70% 80% at 85% 15%, ${featuredInitiative.palette.via}88 0%, transparent 65%)`,
+                        }}
+                      />
+                      <span className="pointer-events-none absolute -bottom-10 right-4 select-none font-display text-[13rem] leading-none text-white/[0.06] sm:text-[18rem]">
+                        01
+                      </span>
+                    </div>
+                  ) : (
+                    <PosterBackdrop palette={featuredInitiative.palette}>
+                      <span className="pointer-events-none absolute -bottom-10 right-4 select-none font-display text-[13rem] leading-none text-white/[0.06] sm:text-[18rem]">
+                        01
+                      </span>
+                    </PosterBackdrop>
+                  )}
                   <div className="relative z-10 grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
                     <div>
                       <div className="mb-3 flex flex-wrap items-center gap-3">
@@ -162,11 +187,36 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
                     >
                       <div className="relative aspect-[16/9] overflow-hidden">
                         <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-cine)] group-hover:scale-110">
-                          <PosterBackdrop palette={item.palette}>
-                            <span className="pointer-events-none absolute -bottom-7 right-3 select-none font-display text-[8.5rem] leading-none text-white/[0.08]">
-                              {item.number}
-                            </span>
-                          </PosterBackdrop>
+                          {item.imageUrl ? (
+                            <div className="absolute inset-0 bg-ink">
+                              <img
+                                src={item.imageUrl}
+                                alt={item.title}
+                                loading="lazy"
+                                className="h-full w-full object-cover object-center"
+                              />
+                              <div
+                                aria-hidden
+                                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,10,0.38)_0%,rgba(7,7,10,0.2)_38%,rgba(7,7,10,0.82)_76%,rgba(7,7,10,0.96)_100%)]"
+                              />
+                              <div
+                                aria-hidden
+                                className="absolute inset-0 opacity-35"
+                                style={{
+                                  background: `radial-gradient(85% 60% at 85% 10%, ${item.palette.via}66 0%, transparent 65%)`,
+                                }}
+                              />
+                              <span className="pointer-events-none absolute -bottom-7 right-3 select-none font-display text-[8.5rem] leading-none text-white/[0.08]">
+                                {item.number}
+                              </span>
+                            </div>
+                          ) : (
+                            <PosterBackdrop palette={item.palette}>
+                              <span className="pointer-events-none absolute -bottom-7 right-3 select-none font-display text-[8.5rem] leading-none text-white/[0.08]">
+                                {item.number}
+                              </span>
+                            </PosterBackdrop>
+                          )}
                         </div>
                         <div className="absolute left-4 top-4 flex items-center gap-2">
                           <span className="rounded bg-black/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.22em] text-bone backdrop-blur">
@@ -253,12 +303,25 @@ function BeyondModal({
         exit={{ opacity: 0, y: 20, scale: 0.96 }}
         transition={{ duration: 0.45, ease: EASE }}
       >
-        <div className="relative h-52 overflow-hidden">
-          <PosterBackdrop palette={item.palette}>
-            <span className="pointer-events-none absolute -bottom-8 right-4 select-none font-display text-[11rem] leading-none text-white/[0.08]">
-              {item.number}
-            </span>
-          </PosterBackdrop>
+        <div className="relative h-56 overflow-hidden">
+          {item.imageUrl ? (
+            <div className="absolute inset-0 bg-ink">
+              <img src={item.imageUrl} alt={item.title} className="h-full w-full object-cover object-center" />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,10,0.32)_0%,rgba(7,7,10,0.24)_38%,rgba(13,12,18,0.88)_80%,rgba(13,12,18,0.98)_100%)]"
+              />
+              <span className="pointer-events-none absolute -bottom-8 right-4 select-none font-display text-[11rem] leading-none text-white/[0.08]">
+                {item.number}
+              </span>
+            </div>
+          ) : (
+            <PosterBackdrop palette={item.palette}>
+              <span className="pointer-events-none absolute -bottom-8 right-4 select-none font-display text-[11rem] leading-none text-white/[0.08]">
+                {item.number}
+              </span>
+            </PosterBackdrop>
+          )}
           <button
             type="button"
             onClick={onClose}

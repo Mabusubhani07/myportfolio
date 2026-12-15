@@ -513,6 +513,8 @@ export type BeyondItem = {
   summary: string;
   highlights: string[];
   tags: string[];
+  /** Authentic documentary photograph for the card & modal backdrop. */
+  imageUrl?: string;
   link?: string;
   linkLabel?: string;
   featured?: boolean;
@@ -543,6 +545,7 @@ export const beyondAcademics: BeyondItem[] = [
       'Focused on agri-tech innovation and grassroots social development — applying structured technology toward sustainable agricultural and community impact.',
     ],
     tags: ['Agri-Tech', 'Initiative', 'MCA · NSWS', 'Social Development'],
+    imageUrl: '/assets/beyond/agritech.webp',
     link: '',
     linkLabel: 'Explore Initiative',
     featured: true,
@@ -563,6 +566,7 @@ export const beyondAcademics: BeyondItem[] = [
       'Turning practical client requirements into clean, dependable deliverables.',
     ],
     tags: ['Freelancing', 'Client Delivery', 'Problem Solving'],
+    imageUrl: '/assets/beyond/freelancing.webp',
     link: '',
     linkLabel: 'View Work',
     palette: palettes.obsidianCrimson,
@@ -582,6 +586,7 @@ export const beyondAcademics: BeyondItem[] = [
       'Encouraging campus-wide curiosity and hands-on experimentation with the Google Gemini ecosystem.',
     ],
     tags: ['Google Gemini', 'Campus Ambassador', 'AI Community', 'MAHE Bengaluru'],
+    imageUrl: '/assets/beyond/gemini.webp',
     link: '',
     linkLabel: 'Community Highlights',
     palette: palettes.violet,
@@ -601,6 +606,7 @@ export const beyondAcademics: BeyondItem[] = [
       'Collaborating closely with peer volunteers to support meaningful social initiatives.',
     ],
     tags: ['VSO', 'Volunteering', 'Social Impact', 'Teamwork'],
+    imageUrl: '/assets/beyond/vso.webp',
     link: '',
     linkLabel: 'VSO Highlights',
     palette: palettes.amethyst,
@@ -620,6 +626,7 @@ export const beyondAcademics: BeyondItem[] = [
       'Turning observations from technology, independent initiatives, and everyday learning into structured writing.',
     ],
     tags: ['Kindle Editions', 'Medium Articles', 'Writing', 'Publishing'],
+    imageUrl: '/assets/beyond/writing.webp',
     link: 'https://medium.com/@01.mabhusubhani',
     linkLabel: 'Read on Medium',
     palette: palettes.crimson,
@@ -639,6 +646,7 @@ export const beyondAcademics: BeyondItem[] = [
       'Actively studying financial markets, price structure, macroeconomic trends, and structured risk management under uncertainty.',
     ],
     tags: ['Mutual Funds', 'Trading', 'Asset Allocation', 'Risk Management'],
+    imageUrl: '/assets/beyond/markets.webp',
     palette: palettes.plum,
   },
 ];
