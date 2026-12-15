@@ -75,7 +75,7 @@ export default function Navbar({
           href="/about"
           onClick={(e) => handleLink(e, 'about')}
           className="shrink-0 text-[20px] sm:text-[22px]"
-          aria-label="Mabusubhani — The Experience (About)"
+          aria-label="MAAB Tech Studio — D Mabusubhani (About)"
         >
           <ExperienceMark />
         </a>
