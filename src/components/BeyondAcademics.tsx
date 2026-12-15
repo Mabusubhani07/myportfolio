@@ -26,7 +26,7 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
       <PageBanner
         kicker="04 · Beyond The Classroom"
         title="Beyond Academics"
-        subtitle="Entrepreneurial initiative, independent freelancing, Google Gemini campus ambassadorship, VSO membership, Kindle editions & Medium articles, mutual fund investing, and trading interests."
+        subtitle="Agri-Tech initiative (MCA · NSWS), independent freelancing, Google Gemini campus ambassadorship, VSO membership, Kindle editions & Medium articles, mutual fund investing, and trading interests."
       >
         <div className="rail -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] pt-2" role="tablist" aria-label="Beyond Academics categories">
           {beyondCategories.map((c) => {

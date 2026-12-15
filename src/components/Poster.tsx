@@ -30,8 +30,31 @@ export function PosterBackdrop({ palette, children, className = '' }: { palette:
   );
 }
 
-/** Motif illustrations for each Project showcase card. */
+/** Motif illustrations or real first-page site preview for each Project showcase card. */
 export function ProjectArt({ project, className = '' }: { project: Project; className?: string }) {
+  if (project.previewImage) {
+    return (
+      <div className={`absolute inset-0 overflow-hidden bg-ink ${className}`}>
+        <img
+          src={project.previewImage}
+          alt={`${project.title} first page preview`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,10,0.42)_0%,rgba(7,7,10,0.18)_34%,rgba(7,7,10,0.78)_68%,rgba(7,7,10,0.96)_100%)]"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-35"
+          style={{
+            background: `radial-gradient(80% 55% at 85% 10%, ${project.palette.via}66 0%, transparent 65%)`,
+          }}
+        />
+      </div>
+    );
+  }
   const a = project.palette.accent;
   return (
     <PosterBackdrop palette={project.palette} className={className}>

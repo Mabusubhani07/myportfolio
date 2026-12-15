@@ -73,9 +73,9 @@ export const pages: PageConfig[] = [
     title: 'Projects',
     shortNav: 'Projects',
     episodeCode: 'Section 03',
-    glyph: '03',
-    meta: 'StudyVerse • Axiom Map • B-Prism',
-    description: 'Selected builds spanning 3D digital twins, research mapping, and investigative document systems.',
+    glyph: '04',
+    meta: 'MAAB Tech Studio • AxiomMap • StudyVerse • B-Prism',
+    description: 'Live web platforms, 3D digital twins, research mapping, and investigative document systems.',
     palette: palettes.obsidianCrimson,
   },
   {
@@ -132,7 +132,7 @@ export const profile = {
   role: "B.Tech CSE '29 · MAHE BLRU",
   tagline: ['RAG Systems', 'Generative AI', 'Web Dev', 'DSA in Java'],
   intro:
-    'Building 3D digital twins, Generative AI & RAG systems, and research tools with Java, JavaScript, and SQL — alongside a social development initiative, Kindle & Medium writing, and financial markets.',
+    'Building 3D digital twins, Generative AI & RAG systems, and research tools with Java, JavaScript, and SQL — alongside an agri-tech initiative, Kindle & Medium writing, and financial markets.',
   aboutQuote:
     'Engineering meaningful software with curiosity and precision — bridging Computer Science, independent initiatives, writing, campus communities, and long-term market thinking.',
   /** Set your email address when ready (e.g., 'you@example.com'). */
@@ -157,7 +157,7 @@ export const profile = {
   quickFacts: [
     { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Class of 2029' },
     { label: 'Institution', value: 'MAHE BLRU', sub: 'Manipal Academy of Higher Education' },
-    { label: 'Focus', value: 'Software & Systems Building', sub: 'StudyVerse · Axiom Map · B-Prism' },
+    { label: 'Focus', value: 'Software & Systems Building', sub: 'MAAB Tech Studio · AxiomMap · StudyVerse' },
     { label: 'Based In', value: 'Bengaluru, Karnataka', sub: 'India' },
   ],
   focusAreas: [
@@ -365,6 +365,8 @@ export type Project = {
   highlights: string[];
   features: string[];
   metrics: Metric[];
+  /** Optional first-page preview screenshot displayed on the card and modal billboard. */
+  previewImage?: string;
   /** Add your public repository URL when ready (leave empty string to hide). */
   github?: string;
   /** Add a live demo URL when ready (leave empty string to hide). */
@@ -374,6 +376,64 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: 'maab-tech-studio',
+    title: 'MAAB Tech Studio',
+    year: 'Live',
+    genre: 'Web Platform • Tech Studio • Auth',
+    status: 'Deployed on Vercel',
+    logline:
+      'A dedicated web studio platform with verified Google OAuth, email/password, and magic-link authentication gating entry into MAAB Tech Studio.',
+    stack: ['Web Platform', 'Google OAuth', 'Magic Link Auth', 'Vercel'],
+    highlights: [
+      'Designed and deployed MAAB Tech Studio with a clean editorial entry portal supporting Sign In, Sign Up, Google verification, and Magic Link access.',
+      'Hosted live on Vercel with a minimalist high-contrast interface built for studio projects and client/member access.',
+    ],
+    features: [
+      'Google OAuth, Email/Password, and Magic Link authentication flows',
+      'Clean editorial sign-in gateway experience',
+      'Live production deployment on Vercel',
+    ],
+    metrics: [
+      { value: 'LIVE', label: 'Deployed on Vercel' },
+      { value: 'AUTH', label: 'Google, Email & Magic Link' },
+      { value: 'STUDIO', label: 'MAAB Tech Studio platform' },
+    ],
+    previewImage: '/assets/projects/maabtechstudio.webp',
+    github: '',
+    liveUrl: 'https://maabtechstudio.vercel.app',
+    palette: palettes.crimson,
+    motif: 'shield',
+  },
+  {
+    id: 'axiom-map',
+    title: 'AxiomMap',
+    year: 'Live',
+    genre: 'Research Engine • File Vault • Mapping',
+    status: 'Deployed on Vercel',
+    logline:
+      'A private members-only research platform uniting a research engine, isolated file vault, structured projects, and notes inside one workspace.',
+    stack: ['Research Engine', 'Private File Vault', 'Knowledge Mapping', 'Vercel'],
+    highlights: [
+      'Built and deployed AxiomMap — a protected private research platform with isolated per-account storage for projects, files, and notes.',
+      'Combines a research engine with structured visual mapping and private document organization for focused inquiry.',
+    ],
+    features: [
+      'Integrated research engine & knowledge mapping workspace',
+      'Protected private file vault with isolated per-account storage',
+      'Dedicated projects & structured research notes management',
+    ],
+    metrics: [
+      { value: 'LIVE', label: 'Deployed on Vercel' },
+      { value: 'VAULT', label: 'Isolated files, projects & notes' },
+      { value: 'R&D', label: 'Research engine platform' },
+    ],
+    previewImage: '/assets/projects/axiommap.webp',
+    github: '',
+    liveUrl: 'https://axiommap.vercel.app',
+    palette: palettes.violet,
+    motif: 'flow',
+  },
   {
     id: 'studyverse',
     title: 'StudyVerse',
@@ -399,36 +459,8 @@ export const projects: Project[] = [
     ],
     github: '',
     liveUrl: '',
-    palette: palettes.crimson,
+    palette: palettes.obsidianCrimson,
     motif: 'tenants',
-  },
-  {
-    id: 'axiom-map',
-    title: 'Axiom Map',
-    year: 'Built',
-    genre: 'Research • Knowledge Mapping',
-    status: 'Completed Build',
-    logline:
-      'A dedicated tool built for research-related work — helping structure concepts, organize findings, and map connections clearly across study and inquiry.',
-    stack: ['Research Workflows', 'Knowledge Mapping', 'Structured Exploration'],
-    highlights: [
-      'Designed specifically to support research-related workflows and structured visual mapping.',
-      'Helps organize complex ideas, references, and findings into a clear, navigable structure.',
-    ],
-    features: [
-      'Purpose-built for research organization and clarity',
-      'Visual mapping of ideas, concepts, and references',
-      'Streamlined workspace for academic and technical inquiry',
-    ],
-    metrics: [
-      { value: 'MAP', label: 'Structured research view' },
-      { value: 'R&D', label: 'Research-focused build' },
-      { value: 'BUILT', label: 'Completed project' },
-    ],
-    github: '',
-    liveUrl: '',
-    palette: palettes.violet,
-    motif: 'flow',
   },
   {
     id: 'b-prism',
@@ -496,16 +528,16 @@ export const beyondAcademics: BeyondItem[] = [
     number: '01',
     category: 'initiative-work',
     categoryLabel: 'Initiative & Freelancing',
-    kicker: 'Social Development Initiative',
-    title: 'Independent Initiative',
+    kicker: 'Agri-Tech Initiative',
+    title: 'Agri-Tech Initiative',
     roleOrStatus: 'Under Approval · Ministry of Corporate Affairs (MCA · NSWS)',
     summary:
-      'A social development–focused initiative aimed at creating structured, lasting community impact — currently under approval with the Ministry of Corporate Affairs (MCA) through the National Single Window System (NSWS).',
+      'An agri-tech initiative focused on bringing practical technology and social development impact to agriculture and farming communities — currently under approval with the Ministry of Corporate Affairs (MCA) through the National Single Window System (NSWS).',
     highlights: [
       'Currently undergoing formal approval with the Ministry of Corporate Affairs (MCA) via the National Single Window System (NSWS).',
-      'Built around social development — translating real-world community needs into structured, sustainable action and measurable impact.',
+      'Focused on agri-tech innovation and grassroots social development — applying structured technology toward sustainable agricultural and community impact.',
     ],
-    tags: ['Initiative', 'Social Development', 'MCA · NSWS', 'Impact'],
+    tags: ['Agri-Tech', 'Initiative', 'MCA · NSWS', 'Social Development'],
     link: '',
     linkLabel: 'Explore Initiative',
     featured: true,
@@ -748,19 +780,19 @@ export const introSlides: IntroSlide[] = [
   },
   {
     kicker: 'Projects',
-    title: 'Three Builds',
+    title: 'Selected Builds',
     lines: [
-      'StudyVerse — 3D collaborative study in a university digital twin',
-      'Axiom Map — structured mapping for research work',
-      'B-Prism — integrated documents & investigation (In Progress)',
+      'MAAB Tech Studio — live studio platform on Vercel',
+      'AxiomMap — private research engine, file vault & notes',
+      'StudyVerse & B-Prism — 3D digital twin & investigation systems',
     ],
-    chips: ['StudyVerse', 'Axiom Map', 'B-Prism'],
+    chips: ['MAAB Tech Studio', 'AxiomMap', 'StudyVerse', 'B-Prism'],
   },
   {
     kicker: 'Beyond Academics',
-    title: 'Initiative & Work',
-    lines: ['Building an independent entrepreneurial initiative', 'Delivering real-world solutions through freelancing'],
-    chips: ['Initiative', 'Freelancing'],
+    title: 'Agri-Tech & Work',
+    lines: ['Building an Agri-Tech Initiative (under MCA · NSWS approval)', 'Delivering real-world solutions through freelancing'],
+    chips: ['Agri-Tech Initiative', 'Freelancing'],
   },
   {
     kicker: 'Campus & Community',
@@ -813,7 +845,7 @@ export const viewerProfiles: ViewerProfile[] = [
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'StudyVerse, Axiom Map & B-Prism first',
+    blurb: 'MAAB Tech Studio, AxiomMap & StudyVerse first',
     glyph: '</>',
     color: '#ff3d5a',
     startPage: 'projects',
