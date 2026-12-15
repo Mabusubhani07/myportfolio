@@ -181,48 +181,21 @@ export function GalleryArt({
   );
 }
 
-/** Brand mark used in the navbar and footers: MAAB Tech Studio logo. */
+/** Brand mark used in the navbar and footers: M PORTFOLIO. */
 export function ExperienceMark({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 40 40" className="h-[1.75em] w-[1.75em] shrink-0" aria-hidden>
-        <circle
-          cx="20"
-          cy="20"
-          r="18.2"
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <svg viewBox="0 0 32 32" className="h-[1.1em] w-auto" aria-hidden>
+        <path
+          d="M5 26V7l11 12L27 7v19"
           fill="none"
-          stroke="#c69c72"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-          strokeDasharray="2.6 2.6"
+          stroke="#e5132b"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <circle
-          cx="20"
-          cy="20"
-          r="14.6"
-          fill="none"
-          stroke="#c69c72"
-          strokeOpacity="0.92"
-          strokeWidth="1.2"
-        />
-        <text
-          x="20"
-          y="25.2"
-          textAnchor="middle"
-          fill="#d7ae86"
-          fontSize="16.5"
-          fontStyle="italic"
-          fontFamily="'Instrument Serif', Georgia, serif"
-        >
-          M
-        </text>
       </svg>
-      <span className="flex flex-col text-left leading-none">
-        <span className="font-sans text-[0.66em] font-bold tracking-[0.22em] text-bone">MAAB</span>
-        <span className="mt-[0.12em] font-serif text-[0.76em] italic tracking-[0.03em] text-[#d7ae86]">
-          Tech Studio
-        </span>
-      </span>
+      <span className="font-sans text-[0.58em] font-bold tracking-[0.34em] text-mist">PORTFOLIO</span>
     </span>
   );
 }
