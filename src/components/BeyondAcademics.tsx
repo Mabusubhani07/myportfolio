@@ -125,13 +125,13 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
         </section>
       )}
 
-      {/* Six-Pillar Bento Grid */}
+      {/* Beyond Academics Bento Grid */}
       <section className="relative py-10 sm:py-16">
         <div className="gutter">
           <AnimatePresence mode="wait">
             <motion.div
               key={filter}
-              className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+              className={`grid gap-5 md:grid-cols-2 ${gridItems.length === 5 ? 'xl:grid-cols-6' : 'xl:grid-cols-3'}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
@@ -140,6 +140,7 @@ export default function BeyondAcademics({ onNavigate }: { onNavigate: (id: PageI
               {gridItems.map((item, i) => (
                 <motion.div
                   key={item.id}
+                  className={gridItems.length === 5 ? (i < 3 ? 'xl:col-span-2' : 'xl:col-span-3') : undefined}
                   initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, margin: '-4% 0px' }}
