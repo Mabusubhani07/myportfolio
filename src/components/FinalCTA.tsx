@@ -5,10 +5,8 @@ import { EASE, Magnetic, Particles } from './fx';
 import { ExperienceMark } from './Poster';
 
 export default function FinalCTA({
-  onReplay,
   onNavigate,
 }: {
-  onReplay: () => void;
   onNavigate: (id: PageId) => void;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -124,9 +122,6 @@ export default function FinalCTA({
       <div className="relative mt-14 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
         <button type="button" onClick={() => onNavigate('about')} className="transition hover:text-bone">
           ↑ BACK TO ABOUT
-        </button>
-        <button type="button" onClick={onReplay} className="transition hover:text-bone">
-          REPLAY INTRO
         </button>
       </div>
 

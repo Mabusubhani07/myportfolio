@@ -159,7 +159,7 @@ function Experience() {
                   <Scene id="about-scene" className="!py-0 sm:!py-0">
                     <About onNavigate={handleNavigate} />
                   </Scene>
-                  <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
+                  <PageFooter currentPage={page} onNavigate={handleNavigate} />
                 </>
               )}
 
@@ -191,7 +191,7 @@ function Experience() {
                     <Scene id="journey-dossier" className="!py-0 sm:!py-0">
                       <ResumeSection onView={() => setResumeOpen(true)} />
                     </Scene>
-                    <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
+                    <PageFooter currentPage={page} onNavigate={handleNavigate} />
                   </div>
                 </div>
               )}
@@ -199,25 +199,25 @@ function Experience() {
               {page === 'projects' && (
                 <>
                   <Originals onOpen={setProject} />
-                  <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
+                  <PageFooter currentPage={page} onNavigate={handleNavigate} />
                 </>
               )}
 
               {page === 'beyond-academics' && (
                 <>
                   <BeyondAcademics onNavigate={handleNavigate} />
-                  <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
+                  <PageFooter currentPage={page} onNavigate={handleNavigate} />
                 </>
               )}
 
               {page === 'gallery' && (
                 <>
                   <Gallery />
-                  <PageFooter currentPage={page} onNavigate={handleNavigate} onReplay={replayOpening} />
+                  <PageFooter currentPage={page} onNavigate={handleNavigate} />
                 </>
               )}
 
-              {page === 'connect' && <Connect onReplay={replayOpening} onNavigate={handleNavigate} onToast={setToast} />}
+              {page === 'connect' && <Connect onNavigate={handleNavigate} onToast={setToast} />}
             </motion.main>
           </AnimatePresence>
         </motion.div>

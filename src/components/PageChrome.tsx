@@ -72,11 +72,9 @@ export function PageBanner({
 export function PageFooter({
   currentPage,
   onNavigate,
-  onReplay,
 }: {
   currentPage: PageId;
   onNavigate: (id: PageId) => void;
-  onReplay: () => void;
 }) {
   const idx = pages.findIndex((p) => p.id === currentPage);
   const nextPage = pages[(idx + 1) % pages.length];
@@ -134,9 +132,6 @@ export function PageFooter({
                 {p.shortNav}
               </a>
             ))}
-            <button type="button" onClick={onReplay} className="text-[11px] font-semibold tracking-[0.18em] text-smoke transition hover:text-bone">
-              REPLAY INTRO
-            </button>
           </div>
         </div>
       </div>

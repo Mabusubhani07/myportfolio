@@ -6,11 +6,9 @@ import { PageBanner } from './PageChrome';
 import FinalCTA from './FinalCTA';
 
 export default function Connect({
-  onReplay,
   onNavigate,
   onToast,
 }: {
-  onReplay: () => void;
   onNavigate: (id: PageId) => void;
   onToast: (msg: string) => void;
 }) {
@@ -264,7 +262,7 @@ export default function Connect({
         </div>
       </section>
 
-      <FinalCTA onReplay={onReplay} onNavigate={onNavigate} />
+      <FinalCTA onNavigate={onNavigate} />
     </>
   );
 }
