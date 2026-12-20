@@ -81,7 +81,7 @@ export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) 
             </p>
             <RevealText as="h2" text="PROJECTS" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">
-              Selected engineering builds — AxiomMap, StudyVerse, and B-Prism (in progress). Open any project to inspect the full breakdown.
+              Selected engineering builds — AxiomMap, StudyVerse, and GHOSTLOAD. Open any project to inspect the full breakdown.
             </p>
 
             {/* Interactive scroll / step controls */}

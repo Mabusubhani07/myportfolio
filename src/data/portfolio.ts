@@ -74,8 +74,8 @@ export const pages: PageConfig[] = [
     shortNav: 'Projects',
     episodeCode: 'Section 03',
     glyph: '03',
-    meta: 'AxiomMap • StudyVerse • B-Prism',
-    description: 'Private research engine & file vault, 3D university digital twin, and integrated investigation systems.',
+    meta: 'AxiomMap • StudyVerse • GHOSTLOAD',
+    description: 'Private research engine & file vault, 3D university digital twin, and distributed observability platform.',
     palette: palettes.obsidianCrimson,
   },
   {
@@ -157,7 +157,7 @@ export const profile = {
   quickFacts: [
     { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Class of 2029' },
     { label: 'Institution', value: 'MAHE BLRU', sub: 'Manipal Academy of Higher Education' },
-    { label: 'Focus', value: 'Software & Systems Building', sub: 'AxiomMap · StudyVerse · B-Prism' },
+    { label: 'Focus', value: 'Software & Systems Building', sub: 'AxiomMap · StudyVerse · GHOSTLOAD' },
     { label: 'Based In', value: 'Bengaluru, Karnataka', sub: 'India' },
   ],
   focusAreas: [
@@ -171,7 +171,7 @@ export const profile = {
   heroChips: [
     { text: 'Independent Initiative', sub: 'MCA · NSWS Approval', pos: 'left-[-12%] top-[24%]', depth: 1 },
     { text: 'Google Gemini', sub: 'Campus Ambassador', pos: 'right-[-10%] top-[4%]', depth: -1 },
-    { text: 'StudyVerse · Axiom Map · B-Prism', sub: 'Selected Builds', pos: 'right-[-8%] bottom-[20%]', depth: 0.6 },
+    { text: 'AxiomMap · StudyVerse · GHOSTLOAD', sub: 'Selected Builds', pos: 'right-[-8%] bottom-[20%]', depth: 0.6 },
   ],
 };
 
@@ -437,30 +437,30 @@ export const projects: Project[] = [
     motif: 'tenants',
   },
   {
-    id: 'b-prism',
-    title: 'B-Prism',
-    year: 'In Progress',
-    genre: 'Documents • Investigation • Systems',
-    status: 'Currently In Progress',
+    id: 'ghostload',
+    title: 'GHOSTLOAD',
+    year: 'Open Source',
+    genre: 'Distributed Observability • FinOps • Lineage',
+    status: 'Open-Source Platform on GitHub',
     logline:
-      'An integrated documents and investigation-focused project currently in development, built to unify document handling and structured investigative analysis.',
-    stack: ['Integrated Documents', 'Investigation Workflows', 'In Progress'],
+      'See the computation nobody uses — an open-source distributed observability, computation lineage, computational waste detection (12 rules), and cloud cost optimization platform.',
+    stack: ['Java 21 · Spring Boot', 'Next.js 15', 'Go Agent', 'OpenTelemetry', 'PostgreSQL'],
     highlights: [
-      'Currently in active development — bringing integrated document management together with investigation-oriented workflows.',
-      'Structured to support deeper cross-document review, organization, and analytical clarity.',
+      'Correlates OpenTelemetry traces with semantic lifecycle events (Computation Lineage) across 12 waste detection rules (GL-RULE-001–012) to flag abandoned requests, duplicate compute, orphan jobs, and unused cache work.',
+      'Combines a Java 21 / Spring Boot control plane, Go host/container agent, Java/Go/Python/Node.js SDKs, multi-tenant RBAC security, thread-level cost attribution (USD / INR / EUR), and a 21-page Next.js 15 web console.',
     ],
     features: [
-      'Unified handling of integrated documents',
-      'Workflows tailored for investigation-related analysis',
-      'Active development with expanding modular capabilities',
+      'Computation Lineage Engine with 12 waste detectors (GL-RULE-001 to GL-RULE-012)',
+      'Thread-level CPU & cloud cost attribution with controlled dry-run optimization & rollback',
+      '21-page Next.js 15 console, Go agent, PostgreSQL/ClickHouse storage & Kubernetes/Helm manifests',
     ],
     metrics: [
-      { value: 'WIP', label: 'In active development' },
-      { value: 'DOCS', label: 'Integrated document layer' },
-      { value: 'CASE', label: 'Investigation workflows' },
+      { value: '12 RULES', label: 'Computational waste detectors' },
+      { value: '21 PAGES', label: 'Next.js 15 observability console' },
+      { value: 'JAVA · GO', label: 'Spring Boot control plane & agent' },
     ],
-    previewImage: '/assets/projects/b-prism.webp',
-    github: '',
+    previewImage: '/assets/projects/ghostload.webp',
+    github: 'https://github.com/Mabusubhani07/ghostload',
     liveUrl: '',
     palette: palettes.plum,
     motif: 'shield',
@@ -752,9 +752,9 @@ export const introSlides: IntroSlide[] = [
     lines: [
       'AxiomMap — private research engine, file vault & notes',
       'StudyVerse — 3D collaborative study in a university digital twin',
-      'B-Prism — integrated documents & investigation project (in progress)',
+      'GHOSTLOAD — distributed observability & computational waste detection (12 rules)',
     ],
-    chips: ['AxiomMap', 'StudyVerse', 'B-Prism'],
+    chips: ['AxiomMap', 'StudyVerse', 'GHOSTLOAD'],
   },
   {
     kicker: 'Beyond Academics',
@@ -813,7 +813,7 @@ export const viewerProfiles: ViewerProfile[] = [
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'AxiomMap, StudyVerse & B-Prism first',
+    blurb: 'AxiomMap, StudyVerse & GHOSTLOAD first',
     glyph: '</>',
     color: '#ff3d5a',
     startPage: 'projects',
