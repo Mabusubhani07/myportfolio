@@ -73,9 +73,9 @@ export const pages: PageConfig[] = [
     title: 'Projects',
     shortNav: 'Projects',
     episodeCode: 'Section 03',
-    glyph: '03',
-    meta: 'AxiomMap • StudyVerse • GHOSTLOAD',
-    description: 'Private research engine & file vault, 3D university digital twin, and distributed observability platform.',
+    glyph: '02',
+    meta: 'AxiomMap • GHOSTLOAD',
+    description: 'Private research engine & file vault and distributed observability platform.',
     palette: palettes.obsidianCrimson,
   },
   {
@@ -132,7 +132,7 @@ export const profile = {
   role: "B.Tech CSE '29 · MAHE BLRU",
   tagline: ['RAG Systems', 'Generative AI', 'Web Dev', 'DSA in Java'],
   intro:
-    'Building 3D digital twins, Generative AI & RAG systems, and research tools with Java, JavaScript, and SQL — alongside an agri-tech initiative, Kindle & Medium writing, and financial markets.',
+    'Building distributed observability platforms, Generative AI & RAG systems, and research tools with Java, JavaScript, and SQL — alongside an agri-tech initiative, Kindle & Medium writing, and financial markets.',
   aboutQuote:
     'Engineering meaningful software with curiosity and precision — bridging Computer Science, independent initiatives, writing, campus communities, and long-term market thinking.',
   /** Set your email address when ready (e.g., 'you@example.com'). */
@@ -157,12 +157,12 @@ export const profile = {
   quickFacts: [
     { label: 'Program', value: 'B.Tech — Computer Science & Engineering', sub: 'Class of 2029' },
     { label: 'Institution', value: 'MAHE BLRU', sub: 'Manipal Academy of Higher Education' },
-    { label: 'Focus', value: 'Software & Systems Building', sub: 'AxiomMap · StudyVerse · GHOSTLOAD' },
+    { label: 'Focus', value: 'Software & Systems Building', sub: 'AxiomMap · GHOSTLOAD' },
     { label: 'Based In', value: 'Bengaluru, Karnataka', sub: 'India' },
   ],
   focusAreas: [
     'System Architecture',
-    '3D Digital Twins',
+    'Distributed Observability',
     'Research Tooling',
     'AI Workflows',
     'Kindle & Medium Writing',
@@ -171,7 +171,7 @@ export const profile = {
   heroChips: [
     { text: 'Independent Initiative', sub: 'MCA · NSWS Approval', pos: 'left-[-12%] top-[24%]', depth: 1 },
     { text: 'Google Gemini', sub: 'Campus Ambassador', pos: 'right-[-10%] top-[4%]', depth: -1 },
-    { text: 'AxiomMap · StudyVerse · GHOSTLOAD', sub: 'Selected Builds', pos: 'right-[-8%] bottom-[20%]', depth: 0.6 },
+    { text: 'AxiomMap · GHOSTLOAD', sub: 'Selected Builds', pos: 'right-[-8%] bottom-[20%]', depth: 0.6 },
   ],
 };
 
@@ -343,7 +343,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Generative AI', mono: 'AI', detail: 'LLM workflows, prompt engineering, and modern AI ecosystems.' },
       { name: 'RAG Systems', mono: 'RG', detail: 'Retrieval-Augmented Generation for grounded document & research analysis.' },
-      { name: '3D & Digital Twins', mono: '3D', detail: 'Interactive 3D virtual campus environments and spatial collaboration (StudyVerse).' },
+      { name: '3D & Spatial Web', mono: '3D', detail: 'Interactive 3D web graphics and spatial visualization.' },
       { name: 'Git & GitHub', mono: 'GT', detail: 'Version control, branching, and collaborative hackathon development.' },
     ],
   },
@@ -406,35 +406,6 @@ export const projects: Project[] = [
     liveUrl: 'https://axiommap.vercel.app',
     palette: palettes.violet,
     motif: 'flow',
-  },
-  {
-    id: 'studyverse',
-    title: 'StudyVerse',
-    year: 'Built',
-    genre: '3D • Digital Twin • EdTech',
-    status: 'Completed Build',
-    logline:
-      'A 3D collaborative study environment built inside a digital twin of a university, bringing students together for shared learning in a virtual campus.',
-    stack: ['3D Environment', 'Digital Twin', 'Collaborative Study'],
-    highlights: [
-      'Creates an interactive 3D digital twin of a university tailored for collaborative student study sessions.',
-      'Combines spatial virtual presence with focused peer collaboration so students can study together remotely.',
-    ],
-    features: [
-      '3D digital twin representation of a university campus',
-      'Collaborative virtual study spaces for students',
-      'Designed for interactive peer learning experiences',
-    ],
-    metrics: [
-      { value: '3D', label: 'Virtual campus experience' },
-      { value: 'TWIN', label: 'University digital twin' },
-      { value: 'BUILT', label: 'Completed project' },
-    ],
-    previewImage: '/assets/projects/studyverse.webp',
-    github: '',
-    liveUrl: '',
-    palette: palettes.obsidianCrimson,
-    motif: 'tenants',
   },
   {
     id: 'ghostload',
@@ -751,10 +722,9 @@ export const introSlides: IntroSlide[] = [
     title: 'Selected Builds',
     lines: [
       'AxiomMap — private research engine, file vault & notes',
-      'StudyVerse — 3D collaborative study in a university digital twin',
       'GHOSTLOAD — distributed observability & computational waste detection (12 rules)',
     ],
-    chips: ['AxiomMap', 'StudyVerse', 'GHOSTLOAD'],
+    chips: ['AxiomMap', 'GHOSTLOAD'],
   },
   {
     kicker: 'Beyond Academics',
@@ -813,7 +783,7 @@ export const viewerProfiles: ViewerProfile[] = [
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'AxiomMap, StudyVerse & GHOSTLOAD first',
+    blurb: 'AxiomMap & GHOSTLOAD first',
     glyph: '</>',
     color: '#ff3d5a',
     startPage: 'projects',
